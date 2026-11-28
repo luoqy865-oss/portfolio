@@ -1,0 +1,17 @@
+(()=>{
+ const story=document.querySelector('#story');
+ const heroPhones=[...document.querySelectorAll('.od-hero .od-phone')],centerPhone=heroPhones[1];heroPhones.forEach(phone=>phone.addEventListener('pointerenter',()=>{phone.style.setProperty('--focus-scale',String(centerPhone.offsetWidth/phone.offsetWidth))}));
+ function updateStory(){
+   const r=story.getBoundingClientRect(),height=window.innerHeight;
+   const progress=Math.min(1,Math.max(0,(height*.86-r.top)/(height*.45)));
+   story.style.setProperty('--story-progress',progress.toFixed(3));
+ }
+ let scheduled=false;const queueStory=()=>{if(!scheduled){scheduled=true;requestAnimationFrame(()=>{scheduled=false;updateStory()})}};
+ addEventListener('scroll',queueStory,{passive:true});addEventListener('resize',queueStory,{passive:true});updateStory();
+ document.querySelectorAll('.od-main p').forEach(p=>{if(p.children.length||p.textContent.trim().length<14)return;const t=p.textContent.trim();p.textContent=t.slice(0,-5);const tail=document.createElement('span');tail.style.whiteSpace='nowrap';tail.textContent=t.slice(-5);p.append(tail)});
+ const reveal=document.querySelectorAll('.od-reveal');if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.1});reveal.forEach(el=>observer.observe(el))}else reveal.forEach(el=>el.classList.add('visible'));
+ if(matchMedia('(hover:hover) and (prefers-reduced-motion: no-preference)').matches)document.querySelectorAll('.tilt').forEach(card=>{card.addEventListener('pointermove',e=>{if(card.classList.contains('od-note')&&Number(story.style.getPropertyValue('--story-progress'))<.95)return;const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform=`perspective(700px) rotateX(${-y*30}deg) rotateY(${x*30}deg) translateY(-9px) scale(1.07)`;card.style.boxShadow='0 18px 32px #0002'});card.addEventListener('pointerleave',()=>{card.style.transform='';card.style.boxShadow=''})});
+ const dialog=document.querySelector('.od-image-dialog'),image=dialog.querySelector('img'),heading=dialog.querySelector('h3'),description=dialog.querySelector('p');let origin=null;
+ document.querySelectorAll('.od-image').forEach(button=>button.addEventListener('click',()=>{origin=button;const source=button.querySelector('img');image.src=source.src;image.alt=source.alt;heading.textContent=button.dataset.title;description.textContent=button.dataset.desc;const before=source.getBoundingClientRect();dialog.showModal();if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const after=image.getBoundingClientRect(),ghost=source.cloneNode();ghost.className='od-zoom-ghost';Object.assign(ghost.style,{left:before.left+'px',top:before.top+'px',width:before.width+'px',height:before.height+'px'});dialog.append(ghost);image.style.visibility='hidden';requestAnimationFrame(()=>requestAnimationFrame(()=>Object.assign(ghost.style,{left:after.left+'px',top:after.top+'px',width:after.width+'px',height:after.height+'px',objectFit:'contain'})));setTimeout(()=>{ghost.remove();image.style.visibility=''},420)}}));
+ dialog.querySelector('.od-close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog||e.target.classList.contains('od-dialog-inner'))dialog.close()});dialog.addEventListener('close',()=>origin?.focus());
+})();

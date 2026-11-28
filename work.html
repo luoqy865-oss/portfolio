@@ -1,0 +1,1366 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>实习经历 · 动效审稿</title><style>
+*{box-sizing:border-box}body{margin:0;color:#121218;font:600 18px system-ui,sans-serif;background-color:#fff;background-image:linear-gradient(#eee 1px,transparent 1px),linear-gradient(90deg,#eee 1px,transparent 1px);background-size:72px 72px}header{position:sticky;top:0;z-index:10;background:white;border-bottom:1px solid #ccc;display:flex;align-items:center;gap:3vw;height:56px;padding:0 4vw}header b{background:#28d9ed;padding:14px}.hero{min-height:63vh;display:flex;align-items:center;justify-content:space-around;gap:3vw}.hero h1{font-size:clamp(40px,7vw,115px)}.deck{display:flex;padding:30px}.deck button{background:var(--c);border:0;border-radius:16px;color:#151518;font:800 clamp(15px,2vw,36px) system-ui;width:14vw;height:22vw;max-height:300px;margin-left:-2vw;transform:rotate(var(--r));transition:transform .2s;cursor:pointer}.deck button:is(:hover,:focus-visible){position:relative;z-index:1;transform:translateY(-8px) scale(1.05)}.sheet{position:sticky;top:65px;margin:0 2vw;height:calc(100svh - 80px);perspective:1400px;pointer-events:none}.folder{position:absolute;inset:35px 0 0;transform-origin:center bottom;background:var(--c);border:3px solid;border-radius:28px;isolation:isolate;box-shadow:0 5px 15px #0002}.tab{position:absolute;bottom:100%;left:3%;background:var(--c);border:3px solid;border-bottom:0;border-radius:14px 18px 0 0;padding:5px 20px}.band{position:absolute;inset:0;overflow:hidden;border-radius:24px;display:flex;align-items:center;z-index:-1}.track{width:max-content;display:flex;animation:run var(--time) linear infinite;color:#ffffff49;font-size:clamp(82px,11vw,190px);font-weight:950;white-space:nowrap}.track span{padding-right:.55em}@keyframes run{to{transform:translateX(-50%)}}.copy{position:absolute;left:5%;top:11%;max-width:49%}h2{font-size:clamp(32px,5vw,90px);margin:0}.art{position:absolute;right:9%;top:20%;width:29%;height:52%;border:5px solid;background:#fff9e3;border-radius:22px;display:grid;place-content:center;transform:rotate(5deg);font-size:clamp(60px,9vw,155px);box-shadow:8px 9px #151518}.caption{position:absolute;bottom:9%;left:5%;font-size:clamp(16px,2vw,32px)}@media(max-width:700px){header{font-size:14px}.hero{flex-direction:column;justify-content:center}.hero h1{margin:0}.deck button{width:28vw;height:37vw}.copy{max-width:85%}.art{top:42%;height:32%;width:42%}}@media(prefers-reduced-motion:reduce){.track{animation:none}.folder{transform:none!important}}
+
+.hero{min-height:85svh}.deck button{display:grid;align-content:space-evenly;text-align:left;padding:1.4vw;width:clamp(100px,18vw,310px);height:clamp(160px,29vw,490px);max-height:none;border-radius:7%;position:relative;background:var(--ticket);mask:radial-gradient(circle at left center,transparent 5%,black 5.4%) left/51% 100% no-repeat,radial-gradient(circle at right center,transparent 5%,black 5.4%) right/51% 100% no-repeat}.deck button b{display:flex;align-items:center;gap:.4em;font-size:1.7em}.deck button b:after{content:"";height:3px;background:currentColor;flex:1}.deck svg{width:64%;height:auto;justify-self:center}.deck button:nth-child(2){z-index:2}.deck button:is(:hover,:focus-visible){z-index:4}.sheet{top:calc(62px + var(--i)*17px);height:calc(100svh - 110px - var(--i)*17px)}.folder{inset:45px 0 0}.tab{left:calc(3% + var(--i)*31%);width:29%;text-align:center;white-space:nowrap;font-size:clamp(11px,1.7vw,25px);padding:7px 0}
+main:after{content:"";display:block;height:80px}.hero{display:grid;grid-template-columns:45% 51%;gap:4%;padding:0 5vw}.hero h1{font-size:9vw;letter-spacing:-.08em;white-space:nowrap}.deck{justify-content:center;padding:0}.deck button{width:17vw;height:26vw;min-width:0;flex:none;font-size:2vw}.track i{font-style:normal;color:transparent;-webkit-text-stroke:1.5px #ffffff65}.art{left:38%;top:32%;width:24%;height:42%;transform:rotate(-4deg);font-size:clamp(40px,7vw,100px)}.copy{top:5%}.copy p{margin:.3em 0}.caption{bottom:4%;font-size:clamp(13px,2vw,26px)}.notes{position:absolute;inset:0;pointer-events:none}.note{position:absolute;background:white;color:#151518;border-radius:14px;padding:1.1em;width:25%;font-size:clamp(12px,1.25vw,20px);box-shadow:0 5px 12px #0001}.note small{display:block;color:#555;margin-bottom:.6em}.note small:before{content:"";display:inline-block;width:.65em;height:.65em;background:var(--c);border-radius:2px;margin-right:.45em}.note:first-child{left:5%;top:37%}.note:last-child{right:5%;top:58%}.note:after{content:"";position:absolute;width:32%;border-top:2px dashed currentColor;top:52%}.note:first-child:after{left:100%;transform:rotate(9deg)}.note:last-child:after{right:100%;transform:rotate(-9deg)}.pills{position:absolute;right:4%;top:6%;display:flex;gap:6px}.pills span{font-size:clamp(10px,1vw,16px);border:1px solid;border-radius:20px;padding:.4em .8em}.tab{height:38px;line-height:22px}@media(max-width:700px){.deck button{font-size:2.4vw;height:30vw}.note{padding:.6em}.pills{top:23%}.hero{min-height:70svh}.tab{font-size:2.9vw}}
+
+/* 首屏票券组与标题下方的文字预留区域 */
+.hero-intro { align-self: center; }
+.hero-intro h1 { margin: 0; }
+.hero-copy-space { height: clamp(85px, 13vh, 150px); }
+.deck { isolation: isolate; }
+.deck button {
+  margin-left: -3vw;
+  transform: translateX(var(--rest-x, 0)) rotate(var(--r));
+  transition: transform .3s ease, filter .3s ease;
+}
+.deck button:first-child { --rest-x: 12%; }
+.deck button:last-child { --rest-x: -12%; }
+.deck:is(:hover, :focus-within) button:first-child { transform: translateX(-5%) rotate(-11deg); }
+.deck:is(:hover, :focus-within) button:nth-child(2) { transform: translateY(-2%) rotate(0deg); }
+.deck:is(:hover, :focus-within) button:last-child { transform: translateX(5%) rotate(11deg); }
+.deck:is(:hover, :focus-within) button:is(:hover, :focus-visible) {
+  z-index: 5;
+  transform: translateY(-5%) scale(1.05) rotate(var(--r));
+  filter: drop-shadow(0 9px 10px #0003);
+}
+.sheet:nth-of-type(2) .tab { left: 2%; width: 27%; }
+.sheet:nth-of-type(3) .tab { left: 30%; width: 37%; }
+.sheet:nth-of-type(4) .tab { left: 68%; width: 30%; }
+.tab { display: flex; align-items: center; justify-content: center; gap: .35em; font-size: clamp(10px, 1.65vw, 24px); letter-spacing: -.035em; }
+.folder-sticker {
+  position: absolute; top: -39px; right: 8%; width: clamp(45px, 6vw, 82px);
+  height: clamp(45px, 6vw, 82px); display: grid; place-items: center;
+  background: #fff; border: 3px solid #181818; border-radius: 13px;
+  box-shadow: 0 4px 8px #0003; transform: rotate(9deg); z-index: 2;
+}
+.folder-sticker svg { width: 74%; height: 74%; color: #151515; }
+@media (max-width: 700px) {
+  .hero-copy-space { height: 55px; }
+  .tab { font-size: clamp(9px, 2.3vw, 15px); }
+  .folder-sticker { top: -30px; right: 1%; width: 42px; height: 42px; }
+}
+@media (prefers-reduced-motion: reduce) { .deck button { transition: none; } }
+
+
+/* 票券保持固定前后顺序，悬停时沿扇面向外移动。 */
+.deck button:first-child { z-index: 3; }
+.deck button:nth-child(2) { z-index: 2; }
+.deck button:last-child { z-index: 1; }
+.deck:is(:hover, :focus-within) button:is(:hover, :focus-visible) {
+  z-index: revert;
+  filter: drop-shadow(0 9px 10px #0003);
+}
+.deck:is(:hover, :focus-within) button:first-child:is(:hover, :focus-visible) {
+  z-index: 3;
+  transform: translate(-9%, -4%) rotate(-11deg);
+}
+.deck:is(:hover, :focus-within) button:nth-child(2):is(:hover, :focus-visible) {
+  z-index: 2;
+  transform: translateY(-9%) rotate(0deg);
+}
+.deck:is(:hover, :focus-within) button:last-child:is(:hover, :focus-visible) {
+  z-index: 1;
+  transform: translate(10%, -4%) rotate(11deg);
+}
+
+
+/* 原图分格作为文件夹书签，保留原图的透明背景。 */
+.folder-sticker-group {
+  position: absolute;
+  top: -58px;
+  right: 3%;
+  display: flex;
+  gap: 8px;
+  align-items: end;
+  z-index: 3;
+  pointer-events: none;
+}
+.sheet:nth-of-type(4) .folder-sticker-group { right: auto; left: 3%; }
+.bookmark-icon {
+  display: block;
+  width: clamp(48px, 6.5vw, 96px);
+  aspect-ratio: 1.32 / 1;
+  background-image: url('preview-assets/stickers.png');
+  background-repeat: no-repeat;
+  background-size: 300% 200%;
+  transform: rotate(-7deg);
+  filter: drop-shadow(0 4px 4px #0003);
+}
+.bookmark-icon + .bookmark-icon { transform: rotate(7deg); }
+.bookmark-icon[data-icon="0"] { background-position: 0% 0%; }
+.bookmark-icon[data-icon="1"] { background-position: 50% 0%; }
+.bookmark-icon[data-icon="2"] { background-position: 100% 0%; }
+.bookmark-icon[data-icon="3"] { background-position: 0% 100%; }
+.bookmark-icon[data-icon="4"] { background-position: 50% 100%; }
+.bookmark-icon[data-icon="5"] { background-position: 100% 100%; }
+.art.has-main-image {
+  left: 32%;
+  top: 31%;
+  width: 36%;
+  height: 43%;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-3deg);
+}
+.art.has-main-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 7px 7px #0003);
+}
+@media (max-width: 700px) {
+  .folder-sticker-group { top: -42px; gap: 3px; }
+  .bookmark-icon { width: 49px; }
+  .sheet:nth-of-type(4) .folder-sticker-group { left: 1%; }
+}
+
+
+/* 用错开的横向位置呈现六个文件夹书签。 */
+.folder-sticker-group,
+.sheet:nth-of-type(4) .folder-sticker-group {
+  left: 0;
+  right: auto;
+  top: -56px;
+  width: 100%;
+  height: 70px;
+  display: block;
+}
+.bookmark-icon { position: absolute; bottom: 0; }
+.sheet:nth-of-type(2) .bookmark-icon:first-child { left: 4%; }
+.sheet:nth-of-type(2) .bookmark-icon:last-child { left: 20%; }
+.sheet:nth-of-type(3) .bookmark-icon:first-child { left: 36%; }
+.sheet:nth-of-type(3) .bookmark-icon:last-child { left: 52%; }
+.sheet:nth-of-type(4) .bookmark-icon:first-child { left: 68%; }
+.sheet:nth-of-type(4) .bookmark-icon:last-child { left: 84%; }
+
+/* 两个横版媒体框架适配与手机相近的视觉占比。 */
+.art.has-main-image {
+  left: 27%;
+  top: 26%;
+  width: 46%;
+  height: 54%;
+}
+
+/* 扇形票券采用白色字样、两端虚线和单色图标底板。 */
+.deck button {
+  color: #fff;
+  mask: none;
+  border-radius: 8%;
+  padding: 1.6vw 1.2vw;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 2%;
+  box-shadow: 0 10px 15px #0003;
+}
+.deck button::before,
+.deck button::after {
+  content: "";
+  display: block;
+  width: 100%;
+  border-top: 5px dashed #fff;
+  flex: none;
+}
+.deck button::after { margin-top: auto; }
+.deck button b { font-size: 2.3em; line-height: 1; }
+.deck button b::after { display: none; }
+.deck button strong { font-size: .85em; line-height: 1.15; }
+.deck button svg {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  margin: 4% 0;
+  padding: 12%;
+  border-radius: 14%;
+  background: #0002;
+}
+@media (max-width: 700px) {
+  .folder-sticker-group, .sheet:nth-of-type(4) .folder-sticker-group { top: -38px; height: 50px; }
+  .deck button { padding: 1.4vw 1vw; }
+  .deck button::before, .deck button::after { border-top-width: 3px; }
+}
+
+
+/* 六枚书签的横向位置保持错落，跟随各自文件夹入场。 */
+.folder-sticker-group,
+.sheet:nth-of-type(4) .folder-sticker-group {
+  position: absolute;
+  left: 0;
+  right: auto;
+  top: -65px;
+  width: 100%;
+  height: 85px;
+  display: block;
+  pointer-events: none;
+}
+.bookmark-icon {
+  position: absolute;
+  left: auto !important;
+  bottom: 0;
+  aspect-ratio: 1;
+  background-image: url('preview-assets/bookmark-icons-v2.png');
+  background-size: 300% 200%;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 4px 4px #0003);
+}
+.bookmark-icon[data-icon="0"] { left: 19% !important; width: clamp(46px, 5.3vw, 77px); transform: rotate(12deg); }
+.bookmark-icon[data-icon="1"] { left: 67% !important; width: clamp(53px, 6.4vw, 94px); transform: rotate(-6deg); }
+.bookmark-icon[data-icon="2"] { left: 83% !important; width: clamp(57px, 7vw, 103px); transform: rotate(13deg); clip-path: inset(0 0 42% 0); opacity: var(--entry-fade, 0); }
+.bookmark-icon[data-icon="3"] { left: 5% !important; width: clamp(53px, 6.6vw, 96px); transform: rotate(-8deg); }
+.bookmark-icon[data-icon="4"] { left: 51% !important; width: clamp(42px, 5vw, 73px); transform: rotate(7deg); }
+.bookmark-icon[data-icon="5"] { left: 35% !important; width: clamp(52px, 6.3vw, 92px); transform: rotate(-12deg); clip-path: inset(0 0 42% 0); opacity: var(--entry-fade, 0); }
+@media (max-width: 700px) {
+  .folder-sticker-group, .sheet:nth-of-type(4) .folder-sticker-group { top: -45px; height: 58px; }
+  .bookmark-icon[data-icon] { width: clamp(32px, 8vw, 52px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bookmark-icon[data-icon="2"], .bookmark-icon[data-icon="5"] { opacity: 1; }
+}
+
+
+/* 图标的位置与滚动过程。 */
+.bookmark-icon[data-icon="3"] { left: 0% !important; bottom: 35px; }
+.bookmark-icon[data-icon="5"] { left: 22% !important; }
+.bookmark-icon[data-icon="1"] { opacity: var(--paper-fade, 0); }
+.bookmark-icon[data-icon="2"] {
+  left: 69% !important;
+  bottom: -30px;
+  clip-path: none;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bookmark-icon[data-icon="1"] { opacity: 1; }
+}
+
+
+/* 话筒和报纸固定在最终位置，透明度跟随滚动。 */
+.bookmark-icon[data-icon="0"] { transform: rotate(12deg) scale(1.3); transform-origin: center bottom; }
+.bookmark-icon[data-icon="2"] { bottom: -10px; transform: rotate(13deg) scale(1.3); transform-origin: center bottom; }
+.bookmark-icon[data-icon="3"] { bottom: 20px; transform: rotate(-8deg) scale(1.3); transform-origin: center bottom; }
+.bookmark-icon[data-icon="4"] { transform: rotate(7deg) scale(1.3); transform-origin: center bottom; }
+.fixed-bookmark {
+  position: fixed;
+  bottom: auto;
+  z-index: 9;
+  pointer-events: none;
+  transform-origin: center bottom;
+}
+.fixed-bookmark[data-icon="5"] {
+  left: 23% !important;
+  top: calc(119px - clamp(52px, 6.3vw, 92px));
+  transform: rotate(-12deg) scale(1.3);
+  opacity: var(--microphone-fade, 0);
+}
+.fixed-bookmark[data-icon="1"] {
+  left: auto !important;
+  right: 2.4%;
+  top: calc(161px - clamp(53px, 6.4vw, 94px));
+  transform: rotate(-6deg) scale(1.3);
+  opacity: var(--newspaper-fade, 0);
+}
+@media (max-width: 700px) {
+  .fixed-bookmark[data-icon="5"] { top: calc(119px - clamp(32px, 8vw, 52px)); }
+  .fixed-bookmark[data-icon="1"] { top: calc(161px - clamp(32px, 8vw, 52px)); }
+}
+
+
+/* 话筒固定在蓝色和红色文件夹之间，遮挡由红色文件夹形成。 */
+.sheet:nth-of-type(2) { z-index: 2; }
+.sheet:nth-of-type(3) { z-index: 4; }
+.sheet:nth-of-type(4) { z-index: 5; }
+.fixed-bookmark[data-icon="5"] {
+  left: 29% !important;
+  z-index: 3;
+  top: calc(155px - clamp(52px, 6.3vw, 92px));
+  clip-path: none;
+}
+@media (max-width: 700px) {
+  .fixed-bookmark[data-icon="5"] { top: calc(155px - clamp(32px, 8vw, 52px)); }
+}
+
+
+/* 在当前尺寸上再放大钢笔、报纸和相机。 */
+.bookmark-icon[data-icon="0"] { transform: rotate(12deg) scale(1.69); }
+.bookmark-icon[data-icon="2"] { bottom: 10px; transform: rotate(13deg) scale(1.69); }
+.fixed-bookmark[data-icon="1"] { transform: rotate(-6deg) scale(1.69); }
+
+
+/* 微调图标位置，话筒上移其显示高度的一半。 */
+.fixed-bookmark[data-icon="5"] {
+  top: calc(155px - clamp(52px, 6.3vw, 92px) - clamp(33.8px, 4.095vw, 59.8px));
+}
+.bookmark-icon[data-icon="0"] { left: 15% !important; }
+.bookmark-icon[data-icon="2"] { left: 67% !important; }
+.bookmark-icon[data-icon="3"] { bottom: 10px; }
+@media (max-width: 700px) {
+  .fixed-bookmark[data-icon="5"] {
+    top: calc(155px - clamp(32px, 8vw, 52px) - clamp(20.8px, 5.2vw, 33.8px));
+  }
+}
+
+
+/* 让上移后话筒的可见部分停在顶部导航下方。 */
+.fixed-bookmark[data-icon="5"] {
+  top: max(
+    calc(56px + clamp(15.6px, 1.89vw, 27.6px)),
+    calc(155px - clamp(52px, 6.3vw, 92px) - clamp(33.8px, 4.095vw, 59.8px))
+  );
+}
+@media (max-width: 700px) {
+  .fixed-bookmark[data-icon="5"] {
+    top: max(
+      calc(56px + clamp(9.6px, 2.4vw, 15.6px)),
+      calc(155px - clamp(32px, 8vw, 52px) - clamp(20.8px, 5.2vw, 33.8px))
+    );
+  }
+}
+
+
+/* 两个媒体主图在当前大小上增加 30%。 */
+.art.has-main-image {
+  transform: rotate(-3deg) scale(1.3);
+}
+/* 江西广电的报道主题和报道对象分别置于左下与右上。 */
+.sheet:nth-of-type(3) .note:first-child {
+  top: auto;
+  bottom: 14%;
+}
+.sheet:nth-of-type(3) .note:last-child {
+  top: 30%;
+}
+
+
+/* 首页标题下的浏览引导。 */
+.hero-introduction {
+  margin: 1.3em 0 0;
+  max-width: 29em;
+  color: #73757b;
+  font-size: clamp(14px, 1.35vw, 19px);
+  font-weight: 400;
+  line-height: 1.8;
+  letter-spacing: .02em;
+}
+@media (max-width: 700px) {
+  .hero-introduction { font-size: 13px; line-height: 1.65; }
+}
+
+
+/* 众灿互动作品展示，点击图片依次查看五项内容。 */
+.art.showcase {
+  left: 33%;
+  top: 26%;
+  width: 34%;
+  height: 55%;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  transform: none;
+  font-size: inherit;
+  pointer-events: auto;
+}
+.showcase-button {
+  display: block;
+  width: 100%;
+  height: calc(100% - 45px);
+  min-height: 0;
+  border: 4px solid #171717;
+  border-radius: 17px;
+  padding: 5px;
+  overflow: hidden;
+  background: #fff;
+  cursor: pointer;
+  box-shadow: 6px 6px 0 #171717;
+}
+.showcase-button:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.showcase-button img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.showcase-name {
+  color: #121218;
+  font-size: clamp(14px, 1.5vw, 22px);
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+}
+.showcase-hint {
+  font-size: clamp(11px, 1vw, 14px);
+  font-weight: 500;
+  color: #103a49;
+  line-height: 1;
+}
+.sheet:nth-of-type(2) .note { line-height: 1.55; font-weight: 500; }
+@media (max-width: 700px) {
+  .art.showcase { left: 31%; width: 38%; top: 31%; height: 40%; gap: 5px; }
+  .showcase-button { height: calc(100% - 38px); border-width: 3px; box-shadow: 3px 3px 0 #171717; }
+  .showcase-name { font-size: 12px; }
+  .showcase-hint { font-size: 10px; }
+  .sheet:nth-of-type(2) .note { font-size: 11px; line-height: 1.4; }
+}
+
+
+/* 放大作品展示，并让说明从连接线开始依次出现。 */
+.art.showcase {
+  left: 28%;
+  width: 44%;
+  top: 23%;
+  height: 62%;
+}
+.sheet:nth-of-type(2) .note {
+  width: 23%;
+  transition: top .3s ease;
+}
+.sheet:nth-of-type(2) .note:first-child { left: 3%; }
+.sheet:nth-of-type(2) .note:last-child { right: 3%; }
+.sheet:nth-of-type(2) .note:after { width: 12%; }
+.sheet:nth-of-type(2) .note.revealing {
+  animation: showcase-box .32s .32s both;
+}
+.sheet:nth-of-type(2) .note.revealing small,
+.sheet:nth-of-type(2) .note.revealing .note-content {
+  display: block;
+  animation: showcase-text .28s .36s both;
+}
+.sheet:nth-of-type(2) .note.revealing:first-child:after {
+  transform-origin: right center;
+  animation: showcase-line-left .32s ease-out both;
+}
+.sheet:nth-of-type(2) .note.revealing:last-child:after {
+  transform-origin: left center;
+  animation: showcase-line-right .32s ease-out both;
+}
+@keyframes showcase-box {
+  from { background-color: transparent; box-shadow: none; }
+  to { background-color: white; box-shadow: 0 5px 12px #0001; }
+}
+@keyframes showcase-text {
+  from { opacity: 0; transform: translateY(5px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes showcase-line-left {
+  from { opacity: 0; transform: rotate(9deg) scaleX(0); }
+  to { opacity: 1; transform: rotate(9deg) scaleX(1); }
+}
+@keyframes showcase-line-right {
+  from { opacity: 0; transform: rotate(-9deg) scaleX(0); }
+  to { opacity: 1; transform: rotate(-9deg) scaleX(1); }
+}
+@media (max-width: 700px) {
+  .art.showcase { left: 28%; width: 44%; top: 28%; height: 46%; }
+  .sheet:nth-of-type(2) .note { width: 23%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet:nth-of-type(2) .note.revealing,
+  .sheet:nth-of-type(2) .note.revealing small,
+  .sheet:nth-of-type(2) .note.revealing .note-content,
+  .sheet:nth-of-type(2) .note.revealing:after { animation: none; }
+}
+
+
+/* 曲线路径逐段显现，随后说明框弹出。 */
+.sheet:nth-of-type(2) .note { width: 20%; transition: none; z-index: 2; }
+.sheet:nth-of-type(2) .note:first-child { left: 2%; }
+.sheet:nth-of-type(2) .note:last-child { right: 2%; }
+.sheet:nth-of-type(2) .note:after { display: none; }
+.sheet:nth-of-type(2) .note.revealing { animation: showcase-note-pop .3s 1s both; }
+.sheet:nth-of-type(2) .note.revealing small,
+.sheet:nth-of-type(2) .note.revealing .note-content { animation: none; }
+.art.showcase { z-index: 2; }
+.showcase-connectors {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 1;
+}
+.showcase-connectors .dashed-path {
+  fill: none;
+  stroke: #18262c;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 6 7;
+}
+.showcase-connectors .path-reveal {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: showcase-draw-path 1s linear forwards;
+}
+@keyframes showcase-draw-path {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes showcase-note-pop {
+  from { opacity: 0; transform: translateY(7px) scale(.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (max-width: 700px) {
+  .sheet:nth-of-type(2) .note { width: 22%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet:nth-of-type(2) .note.revealing { animation: none; }
+  .showcase-connectors .path-reveal { animation: none; stroke-dashoffset: 0; }
+}
+
+
+/* 江西广电作品沿用作品切换和曲线说明框效果。 */
+.sheet:nth-of-type(3) .art.tv-showcase {
+  left: 28%; width: 44%; top: 23%; height: 62%;
+  border: 0; background: transparent; box-shadow: none;
+  display: flex; flex-direction: column; gap: 8px; align-items: center;
+  transform: none; font-size: inherit; pointer-events: auto; z-index: 2;
+}
+.tv-showcase .tv-button {
+  position: relative; display: block; width: 100%; height: calc(100% - 45px);
+  min-height: 0; padding: 0; border: 0; border-radius: 0;
+  background: transparent; box-shadow: none; cursor: pointer;
+}
+.tv-button:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.tv-button .tv-shot {
+  position: absolute; left: 10.5%; top: 20%;
+  width: 79%; height: 60%; object-fit: contain; background: #171717;
+}
+.tv-button .tv-frame {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: fill; pointer-events: none;
+}
+.sheet:nth-of-type(3) .note {
+  width: 20%; transition: none; z-index: 2; bottom: auto; line-height: 1.55; font-weight: 500;
+}
+.sheet:nth-of-type(3) .note:first-child { left: 2%; }
+.sheet:nth-of-type(3) .note:last-child { right: 2%; }
+.sheet:nth-of-type(3) .note:after { display: none; }
+.sheet:nth-of-type(3) .note.revealing { animation: showcase-note-pop .3s 1s both; }
+@media (max-width: 700px) {
+  .sheet:nth-of-type(3) .art.tv-showcase { left: 28%; width: 44%; top: 28%; height: 46%; gap: 5px; }
+  .sheet:nth-of-type(3) .note { width: 22%; font-size: 11px; line-height: 1.4; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet:nth-of-type(3) .note.revealing { animation: none; }
+}
+
+
+/* 报纸从展示框中展开，保留原始报页以便阅读。 */
+.newspaper-art { pointer-events: auto; }
+.newspaper-art .newspaper-frame { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.newspaper-trigger {
+  position: absolute; left: 34%; top: 25%; width: 32%; height: 45%;
+  padding: 0; border: 0; background: transparent; cursor: pointer;
+  transition: transform .2s ease; pointer-events: auto;
+}
+.newspaper-trigger:hover { transform: translateY(-4px) rotate(-3deg) scale(1.05); }
+.newspaper-trigger:focus-visible { outline: 3px solid #1648ce; outline-offset: 3px; border-radius: 14px; }
+.newspaper-art .newspaper-trigger img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 5px 4px #0003); }
+.newspaper-dialog {
+  width: min(1050px, 96vw); max-width: none; max-height: 94vh;
+  padding: 18px 22px 16px; border: 2px solid #151515; border-radius: 20px;
+  background: #f9f7ef; color: #161616; overflow: auto;
+  box-shadow: 0 22px 80px #0006;
+}
+.newspaper-dialog[open] { animation: newspaper-unfold .45s ease-out both; }
+.newspaper-dialog::backdrop { background: #10151fb8; }
+.newspaper-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.newspaper-bar h2 { margin: 0; font-size: clamp(18px, 2vw, 25px); }
+.newspaper-close { border: 1.5px solid #222; border-radius: 999px; padding: 7px 15px; background: #fff; cursor: pointer; font: inherit; font-size: 15px; }
+.newspaper-instruction { margin: 6px 0 12px; color: #53575d; font-size: 13px; font-weight: 400; }
+.newspaper-spread {
+  display: flex; justify-content: center; align-items: stretch;
+  height: min(68vh, 650px); perspective: 1200px;
+}
+.newspaper-page { flex: 0 1 42%; min-width: 0; display: flex; justify-content: center; background: white; box-shadow: 0 8px 20px #0003; }
+.newspaper-page:first-child { border-right: 1px solid #ddd; transform-origin: right center; }
+.newspaper-page:last-child { transform-origin: left center; }
+.newspaper-page img { display: block; height: 100%; width: 100%; object-fit: contain; }
+.newspaper-spread.turn-next .newspaper-page:last-child { animation: paper-turn-next .45s ease both; }
+.newspaper-spread.turn-prev .newspaper-page:first-child { animation: paper-turn-prev .45s ease both; }
+@keyframes newspaper-unfold { from { opacity: 0; transform: scale(.55) rotate(-3deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
+@keyframes paper-turn-next { from { opacity: .5; transform: rotateY(-65deg); } to { opacity: 1; transform: rotateY(0); } }
+@keyframes paper-turn-prev { from { opacity: .5; transform: rotateY(65deg); } to { opacity: 1; transform: rotateY(0); } }
+.newspaper-controls { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 14px; font-size: 14px; }
+.newspaper-controls button { border: 1.5px solid #111; border-radius: 999px; background: #fff; padding: 8px 18px; font: inherit; cursor: pointer; }
+.newspaper-controls button:disabled { opacity: .35; cursor: default; }
+@media (max-width: 700px) {
+  .newspaper-dialog { padding: 14px 12px; }
+  .newspaper-spread { height: min(59vh, 520px); }
+  .newspaper-page { flex-basis: 50%; }
+  .newspaper-controls { gap: 8px; }
+  .newspaper-controls button { padding: 7px 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .newspaper-dialog[open], .newspaper-spread.turn-next .newspaper-page, .newspaper-spread.turn-prev .newspaper-page { animation: none; }
+}
+
+
+/* 折叠报纸先变成卡通双页，再显现真实报页。 */
+.newspaper-dialog { position: fixed; }
+.newspaper-dialog[open] { animation: none; }
+.paper-dialog-content { animation: paper-content-in .25s ease both; }
+.newspaper-dialog.is-opening .paper-dialog-content { opacity: 0; pointer-events: none; animation: none; }
+.paper-opening {
+  position: absolute; inset: 0; z-index: 3; display: grid; place-items: center;
+  pointer-events: none; overflow: hidden;
+}
+.paper-opening[hidden] { display: none; }
+.paper-opening img {
+  position: absolute; width: min(24vw, 200px); height: auto;
+  animation: paper-icon-open 1.4s ease both;
+}
+.cartoon-sheet {
+  position: absolute; top: 22%; width: 28%; height: 56%;
+  border: 4px solid #122650; background: #fffaf0;
+  box-shadow: 0 8px 20px #0003; opacity: 0;
+  background-image: linear-gradient(#2d64d8 0 0), linear-gradient(#f3c640 0 0), repeating-linear-gradient(to bottom, #9ca9bf 0 3px, transparent 3px 18px);
+  background-size: 72% 12%, 36% 22%, 72% 44%;
+  background-position: center 13%, 22% 39%, center 84%;
+  background-repeat: no-repeat;
+}
+.cartoon-sheet.left { right: 50%; transform-origin: right center; animation: paper-open-left 1.4s ease both; }
+.cartoon-sheet.right { left: 50%; transform-origin: left center; animation: paper-open-right 1.4s ease both; }
+@keyframes paper-icon-open {
+  0% { opacity: 1; transform: scale(.55) rotate(-8deg); }
+  28% { opacity: 1; transform: scale(1.1) rotate(0); }
+  48%, 100% { opacity: 0; transform: scale(1.2); }
+}
+@keyframes paper-open-left {
+  0%, 28% { opacity: 0; transform: scaleX(.03) rotateY(80deg); }
+  45% { opacity: 1; }
+  75%, 100% { opacity: 1; transform: scaleX(1) rotateY(0); }
+}
+@keyframes paper-open-right {
+  0%, 28% { opacity: 0; transform: scaleX(.03) rotateY(-80deg); }
+  45% { opacity: 1; }
+  75%, 100% { opacity: 1; transform: scaleX(1) rotateY(0); }
+}
+@keyframes paper-content-in { from { opacity: 0; } to { opacity: 1; } }
+.newspaper-spread { position: relative; transform-style: preserve-3d; }
+.newspaper-page {
+  border: 0; padding: 0; cursor: zoom-in;
+}
+.newspaper-page:focus-visible { outline: 3px solid #2962db; outline-offset: 2px; }
+.flip-sheet {
+  position: absolute; top: 0; width: 42%; height: 100%; z-index: 4;
+  background: #fffdf7; box-shadow: 0 8px 20px #0005;
+  backface-visibility: hidden; transform-style: preserve-3d; pointer-events: none;
+}
+.flip-sheet img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.flip-sheet:after {
+  content: ""; position: absolute; top: 0; width: 36px; height: 36px;
+  background: linear-gradient(135deg, #ece7da 0 48%, #b5aa97 49% 52%, transparent 53%);
+  filter: drop-shadow(-2px 3px 2px #0003);
+}
+.flip-sheet.next { right: 8%; transform-origin: left center; animation: flip-sheet-next .65s ease-in-out forwards; }
+.flip-sheet.next:after { right: 0; }
+.flip-sheet.prev { left: 8%; transform-origin: right center; animation: flip-sheet-prev .65s ease-in-out forwards; }
+.flip-sheet.prev:after { left: 0; transform: scaleX(-1); }
+@keyframes flip-sheet-next { 0% { transform: rotateY(0); } 80% { opacity: 1; } 100% { transform: rotateY(-175deg); opacity: 0; } }
+@keyframes flip-sheet-prev { 0% { transform: rotateY(0); } 80% { opacity: 1; } 100% { transform: rotateY(175deg); opacity: 0; } }
+.newspaper-zoom {
+  width: min(95vw, 1350px); max-width: none; height: 94vh; max-height: none;
+  padding: 12px; border: 2px solid #111; border-radius: 15px;
+  background: #f7f6f1; overflow: auto; color: #111;
+}
+.newspaper-zoom::backdrop { background: #10151fca; }
+.zoom-header { position: sticky; top: 0; z-index: 2; display: flex; justify-content: flex-end; padding: 3px 5px 10px; background: #f7f6f1; }
+.zoom-close { border: 1px solid #111; border-radius: 999px; padding: 7px 16px; background: white; cursor: pointer; font: inherit; }
+.zoom-image { display: block; width: min(100%, 1302px); height: auto; margin: auto; }
+@media (max-width: 700px) {
+  .flip-sheet { width: 50%; }
+  .flip-sheet.next { right: 0; }
+  .flip-sheet.prev { left: 0; }
+  .paper-opening img { width: 28%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .paper-opening img, .cartoon-sheet, .flip-sheet, .paper-dialog-content { animation: none; }
+}
+
+
+/* 报纸展开前保持展示框干净，展开后在报页上方显示说明。 */
+.sheet:nth-of-type(4) .notes { display: none; }
+.newspaper-page { position: relative; overflow: hidden; }
+.paper-annotation {
+  position: absolute; inset: 0; pointer-events: none; z-index: 2;
+}
+.paper-annotation svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.paper-annotation .annotation-line {
+  fill: none; stroke: #1a273c; stroke-width: 2;
+  stroke-dasharray: 5 5; stroke-linecap: round; vector-effect: non-scaling-stroke;
+}
+.paper-annotation .annotation-mask {
+  fill: none; stroke: white; stroke-width: 8;
+  stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1;
+  vector-effect: non-scaling-stroke;
+}
+.paper-note {
+  position: absolute; right: 2%; top: 18%; width: 38%;
+  padding: clamp(5px, .8vw, 10px);
+  border-radius: 9px; text-align: left; background: #fff;
+  box-shadow: 0 3px 12px #0004; color: #151515;
+  font-size: clamp(10px, 1vw, 13px); line-height: 1.4; font-weight: 600;
+  opacity: 0;
+}
+.paper-note small { display: block; color: #6e7075; font-size: .8em; margin-bottom: .3em; }
+.newspaper-page.note-reveal .annotation-mask { animation: showcase-draw-path 1s linear forwards; }
+.newspaper-page.note-reveal .paper-note { animation: showcase-note-pop .3s 1s both; }
+@media (prefers-reduced-motion: reduce) {
+  .newspaper-page.note-reveal .annotation-mask { animation: none; stroke-dashoffset: 0; }
+  .newspaper-page.note-reveal .paper-note { animation: none; opacity: 1; }
+}
+
+
+/* 报纸从原位放大，再依照上下、左右的顺序展开。 */
+.newspaper-dialog.is-opening {
+  background: transparent; border-color: transparent; box-shadow: none; overflow: visible;
+}
+.newspaper-dialog.is-opening::backdrop { background: transparent; }
+.unfold-ghost {
+  position: fixed; z-index: 20; pointer-events: none;
+  margin: 0; overflow: visible;
+}
+.unfold-ghost img, .unfold-frame {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: contain;
+}
+.unfold-ghost img { transition: opacity .12s linear; }
+.unfold-frame {
+  background-image: url('preview-assets/newspaper-unfold-atlas.png');
+  background-size: 300% 200%; background-repeat: no-repeat;
+  opacity: 0; transition: opacity .14s linear;
+}
+.unfold-frame.visible { opacity: 1; }
+.unfold-frame:nth-of-type(1) { background-position: 0% 0%; }
+.unfold-frame:nth-of-type(2) { background-position: 50% 0%; }
+.unfold-frame:nth-of-type(3) { background-position: 100% 0%; }
+.unfold-frame:nth-of-type(4) { background-position: 0% 100%; }
+.unfold-frame:nth-of-type(5) { background-position: 50% 100%; }
+.unfold-frame:nth-of-type(6) { background-position: 100% 100%; }
+.newspaper-page { cursor: pointer; }
+.newspaper-zoom-controls { display: flex; gap: 6px; }
+.newspaper-zoom-controls button {
+  border: 1px solid #222; border-radius: 999px; padding: 7px 12px;
+  background: #fff; cursor: pointer; font: inherit; font-size: 13px;
+}
+
+
+/* 原网页上直接展开，最终截图叠在卡通报纸上。 */
+.newspaper-dialog,
+.newspaper-dialog.is-opening {
+  position: fixed; inset: 0; margin: 0;
+  width: 100vw; height: 100vh; max-width: none; max-height: none;
+  padding: 0; border: 0; border-radius: 0;
+  background: transparent; box-shadow: none; overflow: visible;
+}
+.newspaper-dialog::backdrop,
+.newspaper-dialog.is-opening::backdrop { background: transparent; }
+.paper-dialog-content {
+  width: 100%; height: 100%; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+}
+.newspaper-bar {
+  position: absolute; top: 12px; right: 14px; z-index: 5;
+}
+.newspaper-bar h2 {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.newspaper-instruction { position: absolute; bottom: 8px; margin: 0; color: #252525; }
+.newspaper-controls { position: absolute; bottom: 29px; margin: 0; }
+.newspaper-spread {
+  width: min(92vw, 112vh); height: min(68.5vw, 83.5vh);
+  align-items: center; isolation: isolate;
+}
+.newspaper-spread:before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: url('preview-assets/newspaper-unfold-atlas.png') 100% 100% / 300% 200% no-repeat;
+}
+.newspaper-page {
+  flex: 0 1 42%; height: 83%; padding: 0;
+  background: transparent; box-shadow: none;
+}
+.newspaper-page:first-child { border-right: 0; }
+.unfold-ghost { transition: opacity .35s linear; perspective: 1200px; }
+.unfold-front, .unfold-bottom, .unfold-right {
+  position: absolute; background-image: url('preview-assets/newspaper-unfold-atlas.png');
+  background-repeat: no-repeat; backface-visibility: hidden;
+}
+.unfold-front {
+  left: 0; top: 0; width: 100%; height: 100%;
+  background-size: 600% 400%; background-position: 80% 66.6667%;
+  animation: front-to-quarter 3s linear both;
+}
+.unfold-front img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+  animation: original-cover 3s linear both;
+}
+.unfold-bottom {
+  left: 0; top: 50%; width: 50%; height: 50%;
+  background-size: 600% 400%; background-position: 80% 100%;
+  transform-origin: top center; animation: unfold-vertical 3s linear both;
+}
+.unfold-right {
+  left: 50%; top: 0; width: 50%; height: 100%;
+  background-size: 600% 200%; background-position: 100% 100%;
+  transform-origin: left center; animation: unfold-horizontal 3s linear both;
+}
+@keyframes front-to-quarter {
+  0%, 15% { width: 100%; height: 100%; }
+  35%, 100% { width: 50%; height: 50%; }
+}
+@keyframes original-cover {
+  0%, 27% { opacity: 1; }
+  37%, 100% { opacity: 0; }
+}
+@keyframes unfold-vertical {
+  0%, 32% { opacity: 0; transform: rotateX(-90deg); }
+  34% { opacity: 1; transform: rotateX(-90deg); }
+  63%, 100% { opacity: 1; transform: rotateX(0deg); }
+}
+@keyframes unfold-horizontal {
+  0%, 62% { opacity: 0; transform: rotateY(-90deg); }
+  64% { opacity: 1; transform: rotateY(-90deg); }
+  94%, 100% { opacity: 1; transform: rotateY(0deg); }
+}
+@media (max-width: 700px) {
+  .newspaper-dialog { padding: 0; }
+  .newspaper-spread { width: min(96vw, 112vh); height: min(71.5vw, 83.5vh); }
+  .newspaper-page { flex-basis: 42%; }
+  .newspaper-bar { top: 58px; right: 5px; }
+  .newspaper-zoom-controls button { padding: 6px 8px; font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .unfold-front, .unfold-front img, .unfold-bottom, .unfold-right { animation: none; }
+}
+
+
+.unfold-front { background-image: none; }
+.unfold-front:before {
+  content: ""; position: absolute; inset: 0;
+  background: url('preview-assets/newspaper-unfold-atlas.png') 80% 66.6667% / 600% 400% no-repeat;
+  animation: revealed-cover 3s linear both;
+}
+@keyframes revealed-cover {
+  0%, 27% { opacity: 0; }
+  37%, 100% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .unfold-front:before { animation: none; } }
+
+
+/* 保持原报纸封面与展开页的锚点一致，避免中途跳位。 */
+.unfold-front {
+  left: 25%; top: 25%; width: 50%; height: 50%;
+  animation: cover-settle-into-fold 3s linear both;
+}
+.unfold-front:before { display: block; }
+.unfold-front img { animation: original-cover 3s linear both; filter: drop-shadow(0 5px 4px #0003); }
+@keyframes cover-settle-into-fold {
+  0%, 32% { left: 25%; top: 25%; }
+  63% { left: 25%; top: 0; }
+  94%, 100% { left: 0; top: 0; }
+}
+.unfold-bottom { left: 25%; animation: unfold-vertical 3s linear both, lower-half-shift 3s linear both; }
+@keyframes lower-half-shift {
+  0%, 63% { left: 25%; }
+  94%, 100% { left: 0; }
+}
+/* 折叠报纸的起点与整个文件夹的中心对齐。 */
+.sheet:nth-of-type(4) .newspaper-art { top: 28.5%; }
+.newspaper-trigger { top: 27.5%; }
+.newspaper-spread {
+  position: fixed; left: var(--paper-center-x, 50%); top: var(--paper-center-y, 50%);
+  transform: translate(-50%, -50%);
+}
+.newspaper-bar { top: auto; bottom: 8px; right: 14px; }
+.newspaper-instruction { left: 14px; bottom: 12px; max-width: 30%; }
+.newspaper-controls { bottom: 13px; }
+@media (max-width: 700px) {
+  .sheet:nth-of-type(4) .newspaper-art { top: 23%; }
+  .newspaper-bar { top: auto; bottom: 7px; right: 5px; }
+  .newspaper-instruction { display: none; }
+  .newspaper-controls { left: 8px; bottom: 13px; }
+}
+
+/* 与首页共用同一套导航样式，单独限定作用范围以保留作品展示样式。 */
+@font-face { font-family: 'PortfolioNav'; src: url('preview-assets/Yozai-Regular.ttf') format('truetype'); font-display: swap; }
+:root { --navigation-height: 76px; }
+.topnav { position: sticky; top: 0; z-index: 20; display: flex; align-items: stretch; padding: 0 3%; height: var(--navigation-height); border-bottom: 1px solid #b4b3b1; background: #fff; gap: 16px; color: #25252b; font-family: 'PortfolioNav', 'STKaiti', 'KaiTi', cursive; font-size: 16px; line-height: 1.8; }
+.topnav a { color: inherit; text-decoration: none; font-weight: 400; }
+.topnav .brand { display: flex; align-items: center; gap: 8px; margin-right: 20px; }
+.topnav .brandicon { background: #141414; color: #fff; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; }
+.topnav .brand b { font-size: 17px; font-weight: 400; }
+.topnav .navlinks { display: flex; align-items: stretch; gap: 0; flex: 1; }
+.topnav .navlinks a { display: flex; align-items: center; gap: 10px; padding: 0 20px; white-space: nowrap; font-size: 14px; transition: background .2s; }
+.topnav .navlinks a:hover { background: #e9e8e3; color: #121214; }
+.topnav .navlinks a[aria-current="page"] { background: #22b5ea; color: #121214; }
+.topnav i { font-size: 22px; font-style: normal; display: inline-block; }
+.topnav a:hover i { animation: nav-wiggle .5s ease-in-out; }
+.topnav .contact-nav { align-self: center; border: 2px solid #111; padding: 8px 14px; white-space: nowrap; }
+.topnav .contact-nav:hover { background: #d4f04a; }
+@keyframes nav-wiggle { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-18deg); } 75% { transform: rotate(18deg); } }
+.sheet { top: calc(var(--navigation-height) + 6px + var(--i)*17px); height: calc(100svh - var(--navigation-height) - 54px - var(--i)*17px); }
+.fixed-bookmark { translate: 0 20px; }
+@media (max-width: 700px) {
+  :root { --navigation-height: 60px; }
+  .topnav { height: auto; min-height: var(--navigation-height); padding: 0; gap: 0; }
+  .topnav .brand { padding: 8px; margin: 0; }
+  .topnav .brand b, .topnav .contact-nav { display: none; }
+  .topnav .navlinks { overflow-x: auto; }
+  .topnav .navlinks a { padding: 13px 10px; font-size: 12px; gap: 5px; }
+  .topnav i { font-size: 16px; }
+  .fixed-bookmark { translate: 0 4px; }
+}
+
+</style><nav class="topnav" aria-label="主导航"><a class="brand" href="preview-home.html?v=20261124i" aria-label="首页"><span class="brandicon">沁</span><b>罗沁雨</b></a><div class="navlinks"><a data-nav="home" href="preview-home.html?v=20261124i"><i>⌂</i> 首页</a><a data-nav="work" href="#" aria-current="page"><i>▰</i> 实习经历</a><a href="项目经历预览.html?v=20261124i"><i>▧</i> 项目经历</a></div><a class="contact-nav" href="mailto:18720999335@163.com">♥ 联系我</a></nav><main><section class="hero"><div class="hero-intro"><h1>实习经历</h1><p class="hero-introduction">这里记录了我在内容运营与媒体采编中的探索与实践。<br>点击卡片，或向下滚动，了解每一段经历。</p></div><div class="deck"></div></section></main><script>
+const entries=[['众灿互动','南昌众灿互动科技股份有限公司','AI 内容运营实习生','#22bdeb','📱','用 LibTV 搭建图文生产工作流。'],['江西广播电视台','江西广播电视台','采编实习','#ee356e','🎥','代表报道《黑夜里的动车“美容师”》'],['南昌晚报社','南昌晚报社','采编实习','#ffcc39','📰','代表报道｜昌邑乡孩子的新年心愿']];
+const sheets=entries.map(([title,full,role,color,icon,caption],i)=>{const section=document.createElement('section');section.className='sheet';section.id=['zhongcan','jiangxi-tv','nanchang-evening-news'][i];section.style.setProperty('--i',i);section.style.setProperty('--c',color);const english=['NANCHANG ZHONGCAN INTERACTIVE TECHNOLOGY CO., LTD.','JIANGXI RADIO AND TELEVISION STATION','NANCHANG EVENING NEWS'][i];const loop='<i>'+english+'</i>　✦　'+english+'　✦　';section.style.setProperty('--time',(loop.length*1.1)+'s');section.innerHTML='<article class="folder"><div class="tab">0'+(i+1)+'　'+title+'</div><div class="band" aria-hidden="true"><div class="track"><span>'+loop+'</span><span>'+loop+'</span></div></div><div class="copy"><h2>'+title+'</h2><p>'+role+'</p></div><div class="art" aria-hidden="true">'+icon+'</div><div class="caption">'+caption+'</div></article>';const notes=[['户外账号','LLLune 户外内容运营','达人合作','OPPO 项目建联与报价沟通'],['报道主题','新春走基层','报道对象','夜间工作的动车“美容师”'],['报道地点','昌邑乡','报道主题','孩子们的新年心愿']][i];const tags=[['账号运营','AI 内容生产'],['媒体采编','基层报道'],['新闻写作','民生报道']][i];section.firstElementChild.insertAdjacentHTML('beforeend','<div class="pills">'+tags.map(t=>'<span>'+t+'</span>').join('')+'</div><div class="notes"><div class="note"><small>'+notes[0]+'</small>'+notes[1]+'</div><div class="note"><small>'+notes[2]+'</small>'+notes[3]+'</div></div>');document.querySelector('main').append(section);const btn=document.createElement('button');const icons=['<rect x="29" y="5" width="42" height="88" rx="7" fill="none" stroke="currentColor" stroke-width="6"/><path d="M40 12h20M45 85h10" stroke="currentColor" stroke-width="5"/>','<circle cx="36" cy="25" r="14"/><circle cx="66" cy="25" r="14"/><rect x="17" y="42" width="54" height="34" rx="6"/><path d="M70 49l19-11v39L70 66zM44 74h7l-15 23h-7zM49 74h6l14 23h-7z"/>','<path d="M10 21h78v59H10zM18 14h74v58" fill="none" stroke="currentColor" stroke-width="5"/><path d="M20 32h23v23H20zM49 33h29v5H49zM49 45h29v5H49zM20 63h58v5H20z"/>'];const bookmarkPairs=[[3],[2],[0,4]][i];section.firstElementChild.insertAdjacentHTML('beforeend','<div class="folder-sticker-group" aria-hidden="true">'+bookmarkPairs.map(n=>'<span class="bookmark-icon" data-icon="'+n+'"></span>').join('')+'</div>');if(i>0){const art=section.querySelector('.art');art.classList.add('has-main-image');const img=document.createElement('img');img.src=i===1?'preview-assets/video-player.png':'preview-assets/newspaper-browser-transparent.png';img.alt='';art.replaceChildren(img);}btn.innerHTML='<b>0'+(i+1)+'</b><strong>'+title+'</strong><svg aria-hidden="true" viewBox="0 0 100 100">'+icons[i]+'</svg>';btn.style.setProperty('--ticket',['#0086ff','#fa367d','#ffcc00'][i]);btn.style.setProperty('--c',color);btn.style.setProperty('--r',((i-1)*8)+'deg');btn.onclick=()=>scrollTo({top:scrollY+section.getBoundingClientRect().top-(document.querySelector('.topnav').offsetHeight+6+i*17),behavior:'smooth'});document.querySelector('.deck').append(btn);return section});
+
+const showcases = [
+  {
+    name: 'LLLune 户外运动账号',
+    image: 'preview-assets/showcase-outdoor.png',
+    alt: 'LLLune 户外运动笔记截图',
+    leftTitle: '账号运营',
+    leftText: '围绕跑步与户外运动场景，开展选题、内容生成及账号运营。',
+    rightTitle: 'AI 内容生产',
+    rightText: '运用博主经纪人小程序分析账号风格，完成选题、大纲、图片和文案制作。'
+  },
+  {
+    name: '晖贰康手机测评账号',
+    image: 'preview-assets/showcase-phone.png',
+    alt: '晖贰康手机产品对比笔记截图',
+    leftTitle: '选题方向',
+    leftText: '围绕手机产品对比与使用体验，制作数码测评类图文内容。',
+    rightTitle: '内容表达',
+    rightText: '提炼产品外观与质感等特点，结合用户关注的问题组织图文表达。'
+  },
+  {
+    name: '月莉小城家居账号',
+    image: 'preview-assets/showcase-home.png',
+    alt: '月莉小城家居账号主页截图',
+    leftTitle: '内容方向',
+    leftText: '围绕家居空间、装修与生活方式，呈现不同场景下的居家内容。',
+    rightTitle: '账号运营',
+    rightText: '结合账号风格开展选题与图文内容制作，保持画面和表达的一致性。'
+  },
+  {
+    name: 'Plog 生活方式账号',
+    image: 'preview-assets/showcase-plog.png',
+    alt: 'Plog 生活方式图文作品',
+    leftTitle: '账号定位',
+    leftText: '围绕日常生活场景，塑造热爱生活的小镇女青年形象。',
+    rightTitle: '内容生产',
+    rightText: '拆解对标账号的画面与文案风格，运用 AI 工作流制作生活方式图文。'
+  },
+  {
+    name: '秋天的第一杯奶茶',
+    image: 'preview-assets/showcase-tea.jpg',
+    alt: '秋天的第一杯奶茶图文内容',
+    leftTitle: '选题策划',
+    leftText: '参与快乐干杯相关小红书种草内容，围绕奶茶搭配与饮用场景构思选题。',
+    rightTitle: '图文制作',
+    rightText: '拆解商品信息，结合品牌素材与 AI 内容，制作活动文案和图文脚本。'
+  }
+];
+const showcaseSection = sheets[0];
+const showcaseArt = showcaseSection.querySelector('.art');
+showcaseArt.classList.add('showcase');
+showcaseArt.removeAttribute('aria-hidden');
+showcaseArt.innerHTML = '<button class="showcase-button" type="button" aria-label="查看下一张项目图片"><img alt=""></button><div class="showcase-name" aria-live="polite"></div><span class="showcase-hint">点击图片查看下一项</span>';
+const showcaseImage = showcaseArt.querySelector('img');
+const showcaseName = showcaseArt.querySelector('.showcase-name');
+const showcaseNotes = showcaseSection.querySelectorAll('.note');
+
+const showcaseFolder = showcaseSection.querySelector('.folder');
+const connectorSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+connectorSvg.classList.add('showcase-connectors');
+connectorSvg.setAttribute('aria-hidden', 'true');
+connectorSvg.innerHTML = '<defs><mask id="showcase-mask-left" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><path class="path-reveal" pathLength="1"/></mask><mask id="showcase-mask-right" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><path class="path-reveal" pathLength="1"/></mask></defs><path class="dashed-path" mask="url(#showcase-mask-left)"/><path class="dashed-path" mask="url(#showcase-mask-right)"/>';
+showcaseFolder.insertBefore(connectorSvg, showcaseArt);
+const visiblePaths = connectorSvg.querySelectorAll('.dashed-path');
+const revealPaths = connectorSvg.querySelectorAll('.path-reveal');
+function updateShowcasePaths(restart) {
+  const width = showcaseFolder.clientWidth;
+  const height = showcaseFolder.clientHeight;
+  connectorSvg.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
+  showcaseNotes.forEach((note, i) => {
+    const startX = i === 0 ? showcaseArt.offsetLeft : showcaseArt.offsetLeft + showcaseArt.offsetWidth;
+    const startY = showcaseArt.offsetTop + showcaseArt.offsetHeight * (i === 0 ? .32 : .58);
+    const endX = i === 0 ? note.offsetLeft + note.offsetWidth : note.offsetLeft;
+    const endY = note.offsetTop + note.offsetHeight / 2;
+    const direction = i === 0 ? -1 : 1;
+    const bend = Math.max(24, Math.abs(endX - startX) * .55);
+    const path = 'M ' + startX + ' ' + startY +
+      ' C ' + (startX + direction * bend) + ' ' + (startY - 26) + ', ' +
+      (endX - direction * bend) + ' ' + (endY + 26) + ', ' + endX + ' ' + endY;
+    visiblePaths[i].setAttribute('d', path);
+    revealPaths[i].setAttribute('d', path);
+    if (restart) {
+      revealPaths[i].style.animation = 'none';
+      void revealPaths[i].getBoundingClientRect();
+      revealPaths[i].style.removeProperty('animation');
+    }
+  });
+}
+window.addEventListener('resize', () => updateShowcasePaths(false));
+
+let showcaseIndex = 0;
+const notePositions = [
+  ['29%', '42%', '53%'],
+  ['29%', '42%', '53%']
+];
+const previousNotePositions = [-1, -1];
+function showProject(index) {
+  const item = showcases[index];
+  showcaseImage.src = item.image;
+  showcaseImage.alt = item.alt;
+  showcaseName.textContent = item.name;
+  const noteContent = [
+    [item.leftTitle, item.leftText],
+    [item.rightTitle, item.rightText]
+  ];
+  showcaseNotes.forEach((note, noteIndex) => {
+    const choices = notePositions[noteIndex]
+      .map((_, positionIndex) => positionIndex)
+      .filter(positionIndex => positionIndex !== previousNotePositions[noteIndex]);
+    const positionIndex = choices[Math.floor(Math.random() * choices.length)];
+    previousNotePositions[noteIndex] = positionIndex;
+    note.style.top = notePositions[noteIndex][positionIndex];
+    note.classList.remove('revealing');
+    const title = document.createElement('small');
+    const content = document.createElement('span');
+    title.textContent = noteContent[noteIndex][0];
+    content.className = 'note-content';
+    content.textContent = noteContent[noteIndex][1];
+    note.replaceChildren(title, content);
+    void note.offsetWidth;
+    note.classList.add('revealing');
+  });
+  updateShowcasePaths(true);
+}
+showcaseArt.querySelector('button').addEventListener('click', () => {
+  showcaseIndex = (showcaseIndex + 1) % showcases.length;
+  showProject(showcaseIndex);
+});
+showProject(showcaseIndex);
+
+const tvProjects = [
+  {
+    name: '舞龙闹新春 民俗年味浓',
+    image: 'preview-assets/tv-folklore.png',
+    alt: '新春民俗报道现场采访画面',
+    leftTitle: '报道主题',
+    leftText: '聚焦舞龙等新春民俗，呈现节日里的热闹氛围。',
+    rightTitle: '现场画面',
+    rightText: '通过现场采访画面，记录市民对新春活动的感受。'
+  },
+  {
+    name: '黑夜里的动车“美容师”',
+    image: 'preview-assets/tv-train.png',
+    alt: '动车清洁工作现场的报道画面',
+    leftTitle: '报道主题',
+    leftText: '走近动车清洁工作者，记录动车保洁工作。',
+    rightTitle: '现场画面',
+    rightText: '从洗车工具与作业现场切入，呈现劳动者的日常。'
+  },
+  {
+    name: '文化活动现场采访（暂定）',
+    image: 'preview-assets/tv-culture.png',
+    alt: '身着演出服的受访者接受采访',
+    leftTitle: '报道场景',
+    leftText: '记录活动现场的人物采访与影像画面。',
+    rightTitle: '采访画面',
+    rightText: '以受访者的现场讲述呈现活动内容。'
+  },
+  {
+    name: '车站旅客出行采访（暂定）',
+    image: 'preview-assets/tv-station.png',
+    alt: '车站旅客接受采访的报道画面',
+    leftTitle: '报道场景',
+    leftText: '聚焦车站现场，记录旅客的出行情况。',
+    rightTitle: '采访画面',
+    rightText: '通过旅客的现场讲述呈现出行体验。'
+  }
+];
+const tvSection = sheets[1];
+const tvFolder = tvSection.querySelector('.folder');
+const tvArt = tvSection.querySelector('.art');
+tvArt.classList.remove('has-main-image');
+tvArt.classList.add('tv-showcase');
+tvArt.removeAttribute('aria-hidden');
+tvArt.innerHTML = '<button class="tv-button" type="button" aria-label="查看下一张江西广电作品图片"><img class="tv-shot" alt=""><img class="tv-frame" src="preview-assets/video-player.png" alt=""></button><div class="showcase-name" aria-live="polite"></div><span class="showcase-hint">点击图片查看下一项</span>';
+const tvImage = tvArt.querySelector('.tv-shot');
+const tvName = tvArt.querySelector('.showcase-name');
+const tvNotes = tvSection.querySelectorAll('.note');
+const tvSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+tvSvg.classList.add('showcase-connectors');
+tvSvg.setAttribute('aria-hidden', 'true');
+tvSvg.innerHTML = '<defs><mask id="tv-mask-left" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><path class="path-reveal" pathLength="1"/></mask><mask id="tv-mask-right" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><path class="path-reveal" pathLength="1"/></mask></defs><path class="dashed-path" mask="url(#tv-mask-left)"/><path class="dashed-path" mask="url(#tv-mask-right)"/>';
+tvFolder.insertBefore(tvSvg, tvArt);
+const tvVisiblePaths = tvSvg.querySelectorAll('.dashed-path');
+const tvRevealPaths = tvSvg.querySelectorAll('.path-reveal');
+function updateTvPaths(restart) {
+  tvSvg.setAttribute('viewBox', '0 0 ' + tvFolder.clientWidth + ' ' + tvFolder.clientHeight);
+  tvNotes.forEach((note, i) => {
+    const startX = i === 0 ? tvArt.offsetLeft : tvArt.offsetLeft + tvArt.offsetWidth;
+    const startY = tvArt.offsetTop + tvArt.offsetHeight * (i === 0 ? .32 : .58);
+    const endX = i === 0 ? note.offsetLeft + note.offsetWidth : note.offsetLeft;
+    const endY = note.offsetTop + note.offsetHeight / 2;
+    const direction = i === 0 ? -1 : 1;
+    const bend = Math.max(24, Math.abs(endX - startX) * .55);
+    const path = 'M ' + startX + ' ' + startY +
+      ' C ' + (startX + direction * bend) + ' ' + (startY - 26) + ', ' +
+      (endX - direction * bend) + ' ' + (endY + 26) + ', ' + endX + ' ' + endY;
+    tvVisiblePaths[i].setAttribute('d', path);
+    tvRevealPaths[i].setAttribute('d', path);
+    if (restart) {
+      tvRevealPaths[i].style.animation = 'none';
+      void tvRevealPaths[i].getBoundingClientRect();
+      tvRevealPaths[i].style.removeProperty('animation');
+    }
+  });
+}
+window.addEventListener('resize', () => updateTvPaths(false));
+const tvPositions = ['29%', '42%', '53%'];
+const previousTvPositions = [-1, -1];
+let tvIndex = 0;
+function showTvProject(index) {
+  const item = tvProjects[index];
+  tvImage.src = item.image;
+  tvImage.alt = item.alt;
+  tvName.textContent = item.name;
+  const content = [[item.leftTitle, item.leftText], [item.rightTitle, item.rightText]];
+  tvNotes.forEach((note, i) => {
+    const choices = tvPositions.map((_, n) => n).filter(n => n !== previousTvPositions[i]);
+    const position = choices[Math.floor(Math.random() * choices.length)];
+    previousTvPositions[i] = position;
+    note.style.top = tvPositions[position];
+    note.classList.remove('revealing');
+    const title = document.createElement('small');
+    const text = document.createElement('span');
+    title.textContent = content[i][0];
+    text.className = 'note-content';
+    text.textContent = content[i][1];
+    note.replaceChildren(title, text);
+    void note.offsetWidth;
+    note.classList.add('revealing');
+  });
+  updateTvPaths(true);
+}
+tvArt.querySelector('button').addEventListener('click', () => {
+  tvIndex = (tvIndex + 1) % tvProjects.length;
+  showTvProject(tvIndex);
+});
+showTvProject(tvIndex);
+
+
+const newspaperArt = sheets[2].querySelector('.art');
+newspaperArt.classList.add('newspaper-art');
+newspaperArt.removeAttribute('aria-hidden');
+newspaperArt.innerHTML = '<img class="newspaper-frame" src="preview-assets/newspaper-browser-transparent.png" alt=""><button type="button" class="newspaper-trigger" aria-label="展开南昌晚报作品报纸"><img src="preview-assets/newspaper-folded.png" alt="折叠报纸插画"></button>';
+
+const newspaperButton = newspaperArt.querySelector('.newspaper-trigger');
+const newspaperCover = newspaperButton.querySelector('img');
+const newspaperDialog = document.createElement('dialog');
+newspaperDialog.className = 'newspaper-dialog';
+newspaperDialog.setAttribute('aria-labelledby', 'newspaper-heading');
+newspaperDialog.innerHTML = '<div class="paper-dialog-content"><div class="newspaper-bar"><h2 id="newspaper-heading">南昌晚报 · 作品报纸</h2><div class="newspaper-zoom-controls"><button type="button" class="zoom-left">放大左页</button><button type="button" class="zoom-right">放大右页</button><button type="button" class="newspaper-close">关闭</button></div></div><p class="newspaper-instruction">点击左页向前翻，点击右页向后翻。</p><div class="newspaper-spread"><button class="newspaper-page" type="button"><img></button><button class="newspaper-page" type="button"><img></button></div><div class="newspaper-controls"><span class="newspaper-position" aria-live="polite"></span></div></div>';
+document.body.append(newspaperDialog);
+const zoomDialog = document.createElement('dialog');
+zoomDialog.className = 'newspaper-zoom';
+zoomDialog.setAttribute('aria-label', '报纸大图');
+zoomDialog.innerHTML = '<div class="zoom-header"><button type="button" class="zoom-close">关闭大图</button></div><img class="zoom-image" alt="">';
+document.body.append(zoomDialog);
+const paperPages = Array.from({length: 6}, (_, i) => 'preview-assets/newspaper-page-' + (i + 1) + '.jpeg');
+const paperDetails = [
+  '松湖镇孩子收到新年礼物',
+  '六所学校的孩子收到心愿礼物',
+  '湾里红星扶轮五湖学校收到礼物',
+  '第十七届“千愿牵手”行动收官',
+  '南昌东站新警迎战春运',
+  '石岗镇孩子收到新年礼物'
+];
+
+const pageButtons = newspaperDialog.querySelectorAll('.newspaper-page');
+const paperSpread = newspaperDialog.querySelector('.newspaper-spread');
+const paperPosition = newspaperDialog.querySelector('.newspaper-position');
+const zoomImage = zoomDialog.querySelector('.zoom-image');
+let paperSpreadIndex = 0;
+let paperOpeningTimer;
+let paperTurning = false;
+function renderNewspaper() {
+  pageButtons.forEach((button, i) => {
+    const pageNumber = paperSpreadIndex * 2 + i + 1;
+    button.setAttribute('aria-label', (i === 0 ? '向前翻页，当前第 ' : '向后翻页，当前第 ') + pageNumber + ' 页');
+    const img = button.querySelector('img');
+    img.src = paperPages[pageNumber - 1];
+    img.alt = '南昌晚报作品第 ' + pageNumber + ' 页';
+    button.classList.remove('note-reveal');
+    const oldAnnotation = button.querySelector('.paper-annotation');
+    if (oldAnnotation) oldAnnotation.remove();
+    const overlay = document.createElement('span');
+    overlay.className = 'paper-annotation';
+    overlay.setAttribute('aria-hidden', 'true');
+    const maskId = 'paper-annotation-mask-' + i;
+    overlay.innerHTML = '<svg viewBox="0 0 100 100" preserveAspectRatio="none"><defs><mask id="' + maskId + '" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><path class="annotation-mask" pathLength="1" d="M 42 54 C 60 54 48 28 60 28"/></mask></defs><path class="annotation-line" d="M 42 54 C 60 54 48 28 60 28" mask="url(#' + maskId + ')"/></svg><span class="paper-note"><small>报道内容</small><span></span></span>';
+    overlay.querySelector('.paper-note > span').textContent = paperDetails[pageNumber - 1];
+    button.append(overlay);
+  });
+  paperPosition.textContent = (paperSpreadIndex * 2 + 1) + '—' + (paperSpreadIndex * 2 + 2) + ' / 6';
+}
+function revealPaperNotes() {
+  pageButtons.forEach((button) => {
+    button.classList.remove('note-reveal');
+    void button.offsetWidth;
+    button.classList.add('note-reveal');
+  });
+}
+function turnPaper(direction) {
+  const nextIndex = paperSpreadIndex + (direction === 'next' ? 1 : -1);
+  if (paperTurning || nextIndex < 0 || nextIndex > 2) return;
+  const oldImage = pageButtons[direction === 'next' ? 1 : 0].querySelector('img');
+  const flip = document.createElement('div');
+  flip.className = 'flip-sheet ' + direction;
+  flip.setAttribute('aria-hidden', 'true');
+  const image = document.createElement('img');
+  image.src = oldImage.src;
+  image.alt = '';
+  flip.append(image);
+  paperSpread.append(flip);
+  paperSpreadIndex = nextIndex;
+  renderNewspaper();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { flip.remove(); revealPaperNotes(); return; }
+  paperTurning = true;
+  setTimeout(() => { flip.remove(); paperTurning = false; revealPaperNotes(); }, 670);
+}
+
+let unfoldingAnimation;
+let unfoldingTimers = [];
+let unfoldGhost;
+function clearUnfolding() {
+  unfoldingTimers.forEach(clearTimeout);
+  unfoldingTimers = [];
+  if (unfoldingAnimation) unfoldingAnimation.cancel();
+  unfoldingAnimation = null;
+  if (unfoldGhost) unfoldGhost.remove();
+  unfoldGhost = null;
+}
+function finishUnfolding() {
+  clearUnfolding();
+  newspaperDialog.classList.remove('is-opening');
+  revealPaperNotes();
+}
+newspaperButton.addEventListener('click', () => {
+  paperSpreadIndex = 0;
+  renderNewspaper();
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const start = newspaperCover.getBoundingClientRect();
+  const folder = sheets[2].querySelector('.folder').getBoundingClientRect();
+  const centerX = folder.left + folder.width / 2;
+  const centerY = folder.top + folder.height / 2;
+  newspaperDialog.style.setProperty('--paper-center-x', centerX + 'px');
+  newspaperDialog.style.setProperty('--paper-center-y', centerY + 'px');
+  newspaperDialog.classList.toggle('is-opening', !reducedMotion);
+  if (!reducedMotion) {
+    unfoldGhost = document.createElement('div');
+    unfoldGhost.className = 'unfold-ghost';
+    unfoldGhost.setAttribute('aria-hidden', 'true');
+    unfoldGhost.innerHTML = '<div class="unfold-front"></div><div class="unfold-bottom"></div><div class="unfold-right"></div>';
+    unfoldGhost.querySelector('.unfold-front').append(newspaperCover);
+    Object.assign(unfoldGhost.style, {
+      left: (centerX - start.width) + 'px', top: (centerY - start.height) + 'px',
+      width: (start.width * 2) + 'px', height: (start.height * 2) + 'px'
+    });
+    newspaperDialog.append(unfoldGhost);
+  } else {
+    newspaperCover.remove();
+  }
+  newspaperDialog.showModal();
+  if (reducedMotion) { revealPaperNotes(); return; }
+  const spread = paperSpread.getBoundingClientRect();
+  unfoldingAnimation = unfoldGhost.animate([
+    {left: (centerX - start.width) + 'px', top: (centerY - start.height) + 'px', width: (start.width * 2) + 'px', height: (start.height * 2) + 'px'},
+    {left: (centerX - spread.width / 2) + 'px', top: (centerY - spread.height / 2) + 'px', width: spread.width + 'px', height: spread.height + 'px'}
+  ], {duration: 3000, easing: 'linear', fill: 'forwards'});
+  unfoldingTimers.push(setTimeout(() => {
+    newspaperDialog.classList.remove('is-opening');
+    unfoldGhost.style.transitionDuration = '.2s';
+    unfoldGhost.style.opacity = '0';
+  }, 2800));
+  unfoldingAnimation.onfinish = finishUnfolding;
+});
+
+function isInsidePaperImage(event) {
+  return Array.from(pageButtons).some((button) => {
+    const img = button.querySelector('img');
+    const rect = img.getBoundingClientRect();
+    const ratio = img.naturalWidth && img.naturalHeight ? img.naturalWidth / img.naturalHeight : 1302 / 1937;
+    const width = Math.min(rect.width, rect.height * ratio);
+    const height = Math.min(rect.height, rect.width / ratio);
+    const left = rect.left + (rect.width - width) / 2;
+    const top = rect.top + (rect.height - height) / 2;
+    return event.clientX >= left && event.clientX <= left + width &&
+      event.clientY >= top && event.clientY <= top + height;
+  });
+}
+newspaperDialog.addEventListener('click', (event) => {
+  if (newspaperDialog.classList.contains('is-opening') || event.detail === 0 ||
+      event.target.closest('.newspaper-bar') || isInsidePaperImage(event)) return;
+  if (newspaperDialog.open) newspaperDialog.close();
+});
+zoomDialog.addEventListener('click', (event) => {
+  if (event.target === zoomDialog) zoomDialog.close();
+});
+newspaperDialog.querySelector('.newspaper-close').addEventListener('click', () => newspaperDialog.close());
+newspaperDialog.addEventListener('close', () => {
+  clearUnfolding();
+  newspaperDialog.classList.remove('is-opening');
+  newspaperButton.append(newspaperCover);
+});
+zoomDialog.querySelector('.zoom-close').addEventListener('click', () => zoomDialog.close());
+function zoomPaper(index) {
+  const pageNumber = paperSpreadIndex * 2 + index + 1;
+  zoomImage.src = paperPages[pageNumber - 1];
+  zoomImage.alt = '南昌晚报作品第 ' + pageNumber + ' 页大图';
+  zoomDialog.scrollTop = 0;
+  zoomDialog.showModal();
+}
+newspaperDialog.querySelector('.zoom-left').addEventListener('click', () => zoomPaper(0));
+newspaperDialog.querySelector('.zoom-right').addEventListener('click', () => zoomPaper(1));
+pageButtons.forEach((button, index) => {
+  button.addEventListener('click', (event) => {
+    if (event.detail > 0 && !isInsidePaperImage(event)) {
+      newspaperDialog.close();
+      return;
+    }
+    turnPaper(index === 0 ? 'prev' : 'next');
+  });
+  button.addEventListener('contextmenu', (event) => {
+    event.preventDefault();
+    turnPaper(index === 0 ? 'prev' : 'next');
+  });
+});
+newspaperDialog.addEventListener('keydown', (event) => {
+  if (zoomDialog.open) return;
+  if (event.key === 'ArrowLeft') { event.preventDefault(); turnPaper('prev'); }
+  if (event.key === 'ArrowRight') { event.preventDefault(); turnPaper('next'); }
+});
+
+const fixedMicrophone=document.createElement('span');fixedMicrophone.className='bookmark-icon fixed-bookmark';fixedMicrophone.dataset.icon='5';fixedMicrophone.setAttribute('aria-hidden','true');document.body.append(fixedMicrophone);const fixedNewspaper=document.createElement('span');fixedNewspaper.className='bookmark-icon fixed-bookmark';fixedNewspaper.dataset.icon='1';fixedNewspaper.setAttribute('aria-hidden','true');document.body.append(fixedNewspaper);
+function draw(){for(const section of sheets){const remaining=Math.min(1,Math.max(0,(section.getBoundingClientRect().top-parseFloat(getComputedStyle(section).top))/(innerHeight-document.querySelector('.topnav').offsetHeight-9)));section.style.setProperty('--entry-fade', Math.min(1, Math.max(0, (0.8 - remaining) / 0.5)));section.style.setProperty('--paper-fade', 1 - remaining);if(section===sheets[1])fixedMicrophone.style.setProperty('--microphone-fade',Math.min(1,Math.max(0,(0.8-remaining)/0.5)));if(section===sheets[2])fixedNewspaper.style.setProperty('--newspaper-fade',1-remaining);section.firstElementChild.style.transform='rotateZ('+(-5.5*remaining)+'deg) rotateX('+(19*remaining)+'deg)'}}addEventListener('scroll',draw,{passive:true});addEventListener('resize',draw);draw();
+const initialSection = sheets.find(section => '#' + section.id === location.hash);
+if (initialSection) requestAnimationFrame(() => {
+  const index = sheets.indexOf(initialSection);
+  window.scrollTo({ top: window.scrollY + initialSection.getBoundingClientRect().top - (document.querySelector('.topnav').offsetHeight + 6 + index * 17), behavior: 'instant' });
+  draw();
+});
+</script></html>

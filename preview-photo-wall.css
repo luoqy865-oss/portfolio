@@ -1,0 +1,78 @@
+.wall-page{background:#fff;color:#15151a}
+.wall-ruler{height:38px;border-bottom:1px solid #d4d4d4;background:repeating-linear-gradient(90deg,transparent 0 49px,#c2c2c2 49px 50px,transparent 50px 99px,#aaa 99px 100px);opacity:.7}
+.wall-main{min-height:calc(100vh - 114px);padding:32px 4% 90px;background-color:#fafafa;background-image:linear-gradient(#e5e5e5 1px,transparent 1px),linear-gradient(90deg,#e5e5e5 1px,transparent 1px);background-size:100px 100px}
+.wall-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:1450px;margin:0 auto 28px}
+.wall-heading h1{margin:0;font-size:clamp(21px,2.3vw,32px);font-weight:500;letter-spacing:.04em}
+.wall-heading .back{margin:0;font-size:13px}
+.photo-wall{max-width:1450px;margin:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,4vw,65px);align-items:start}
+.wall-column:nth-child(2){padding-top:70px}.wall-column:nth-child(3){padding-top:18px}.wall-column:nth-child(4){padding-top:100px}
+.wall-photo{position:relative;margin:0 0 clamp(38px,6vw,90px);width:100%;transform:rotate(var(--turn,0deg))}
+.wall-photo:nth-child(3n+2){width:91%;margin-left:7%}.wall-photo:nth-child(3n){width:94%;margin-left:2%}
+.wall-slot{aspect-ratio:4/3;border:1px solid #cbced3;border-radius:7px;background:linear-gradient(145deg,#f2f2f2,#e5e6e7);display:grid;place-content:center;text-align:center;color:#8a8d93;font-size:clamp(10px,1vw,13px);line-height:1.8;letter-spacing:.04em;overflow:hidden}
+.wall-slot:before{content:'＋';font-size:24px;font-weight:300;color:#b8babd;line-height:1.2;margin-bottom:6px}
+.wall-photo figcaption{font-size:clamp(11px,.9vw,14px);text-align:center;padding-top:8px;color:#303035;line-height:1.4}
+.wall-photo:before,.wall-photo:after{content:'';position:absolute;width:5px;height:5px;background:#191919;z-index:2}.wall-photo:before{left:-9px;top:-9px}.wall-photo:after{right:-9px;bottom:18px}
+.camera-intro{position:fixed;inset:0;z-index:300;background:radial-gradient(ellipse at center,#fff 35%,#ebebeb 100%);display:grid;place-items:center;overflow:hidden;perspective:1800px;animation:scene-exit 4.6s both;pointer-events:none}
+.camera-object{position:relative;width:min(68vw,960px);aspect-ratio:1.56;transform-style:preserve-3d;animation:camera-move 4.6s cubic-bezier(.35,.02,.25,1) both}
+.camera-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:3.5%;border:5px solid #333;background:linear-gradient(110deg,#111 0%,#454545 5%,#0b0b0b 12%,#1e1e1e 55%,#080808 84%,#777 96%,#151515 100%);box-shadow:inset 0 4px 6px #fff9,inset 0 -8px 8px #000b,0 25px 60px #0003}
+.camera-face:before{content:'';position:absolute;left:20%;right:20%;top:-2%;height:2%;border-radius:60% 60% 0 0;background:linear-gradient(#777,#1b1b1b)}
+.camera-front{display:grid;place-items:center}
+.camera-front .front-grip{position:absolute;left:4%;top:13%;width:13%;height:77%;border-radius:17% 8%;background:linear-gradient(90deg,#555,#dedede 32%,#aaa 70%,#444);box-shadow:inset 3px 0 7px #fff9}
+.camera-front .camera-brand{position:absolute;right:7%;top:8%;color:#ddd;font:700 clamp(10px,1.5vw,20px)/1 sans-serif;text-align:center;letter-spacing:.08em}
+.camera-lens{width:49%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 45% 45%,#070707 0 30%,#191919 31% 34%,#777 35% 36%,#141414 37% 44%,#bbb 45% 46%,#111 47% 53%,#777 54% 55%,#171717 56% 65%,#444 66% 70%,#111 71%);box-shadow:0 0 0 2px #888,0 0 0 7px #111,0 7px 20px #000b}
+.camera-lens:after{content:'';display:block;position:relative;top:23%;left:23%;width:54%;height:54%;border:1px solid #646464;border-radius:24%;transform:rotate(12deg)}
+.camera-back{transform:rotateY(180deg)}
+.camera-screen{position:absolute;left:3%;top:5%;bottom:5%;width:76%;padding:1%;border:3px solid #777;border-radius:3%;background:#101010;box-shadow:inset 0 0 0 3px #050505,0 0 4px #fff5;overflow:hidden}
+.camera-display{position:relative;width:100%;height:100%;overflow:hidden;background-color:#fafafa;background-image:linear-gradient(#e6e6e6 1px,transparent 1px),linear-gradient(90deg,#e6e6e6 1px,transparent 1px);background-size:8% 14%;opacity:0;animation:display-on 4.6s both}
+.camera-display .photo-wall{position:absolute;top:0;left:0;width:100%;padding:3% 4%;gap:5%;transform-origin:top center}
+.camera-display .wall-column:nth-child(2){padding-top:5%}.camera-display .wall-column:nth-child(3){padding-top:1%}.camera-display .wall-column:nth-child(4){padding-top:8%}
+.camera-display .wall-photo{margin-bottom:16%}.camera-display .wall-slot{font-size:clamp(4px,.52vw,7px);border-radius:3px;line-height:1.1}.camera-display .wall-slot:before{font-size:clamp(6px,.8vw,10px);margin-bottom:1px}.camera-display .wall-photo figcaption{font-size:clamp(4px,.48vw,7px);padding-top:2px}.camera-display .wall-photo:before,.camera-display .wall-photo:after{width:2px;height:2px}
+.camera-controls{position:absolute;right:2%;top:5%;bottom:5%;width:17%;display:flex;flex-direction:column;align-items:center;gap:4%;border-radius:8%;background:linear-gradient(100deg,#101010,#404040 45%,#171717);box-shadow:inset 3px 1px 5px #aaa8}
+.camera-grip{width:70%;height:24%;margin-top:7%;border-radius:12%;background:linear-gradient(120deg,#777,#ddd,#999);box-shadow:inset 0 0 8px #222}
+.camera-small-buttons{display:flex;width:85%;justify-content:space-around}.camera-small-buttons i{width:34%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#222 0 40%,#888 42% 50%,#171717 52%);box-shadow:0 1px 3px #000}
+.camera-dial{width:75%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#1a1a1a 0 5%,#777 6% 7%,#1a1a1a 8% 11%);box-shadow:0 0 0 3px #777,0 0 0 5px #151515;display:grid;place-items:center;color:#999;font:clamp(5px,.8vw,10px) sans-serif}
+.camera-dial:after{content:'SET';background:#444;border-radius:50%;padding:15%;box-shadow:0 0 0 1px #aaa}
+@keyframes camera-move{0%{opacity:0;transform:translateY(28vh) scale(.95) rotateY(0deg)}12%{opacity:1;transform:translateY(5vh) scale(1) rotateY(0deg)}27%{opacity:1;transform:translateY(5vh) scale(1) rotateY(0deg)}48%{opacity:1;transform:translateY(5vh) scale(1) rotateY(180deg)}70%{opacity:1;transform:translateY(5vh) scale(1) rotateY(180deg)}100%{opacity:1;transform:translate(9vw,5vh) scale(3.8) rotateY(180deg)}}
+@keyframes display-on{0%,48%{opacity:0}56%,100%{opacity:1}}
+@keyframes scene-exit{0%,91%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@media(max-width:700px){.wall-main{padding:24px 5% 70px;background-size:60px 60px}.photo-wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.wall-column:nth-child(2){padding-top:30px}.wall-column:nth-child(3){padding-top:0}.wall-column:nth-child(4){padding-top:30px}.wall-heading h1{font-size:20px}.wall-slot{font-size:11px}.camera-object{width:92vw}.camera-display .photo-wall{grid-template-columns:repeat(4,minmax(0,1fr));gap:5%}.camera-display .wall-column:nth-child(n){padding-top:0}.camera-display .wall-slot{font-size:4px}.camera-display .wall-slot:before{font-size:7px}.camera-display .wall-photo figcaption{font-size:4px}.wall-ruler{height:28px}}
+@media(prefers-reduced-motion:reduce){.camera-intro{display:none}.camera-object,.camera-display{animation:none}}
+
+/* Three.js 相机使用真实的三维几何体，照片墙仍是普通网页内容。 */
+.three-camera-intro{animation:none;display:block;opacity:1;perspective:none;background:#fff}
+.three-camera-intro canvas{display:block;width:100%;height:100%}
+.camera-wall-viewport{position:fixed;z-index:1;left:0;top:0;width:0;height:0;overflow:hidden;opacity:0;pointer-events:none}
+.camera-wall-surface{width:100vw;transform-origin:0 0}
+.wall-image{display:block;width:100%;height:auto;border-radius:7px;box-shadow:0 5px 18px #0002}
+/* Plog 照片墙向画面边缘延伸；滚动靠近末端时回到同一组循环作品。 */
+.plog-wall-page .wall-ruler{display:none}
+.plog-wall-page .wall-main{position:relative;height:calc(100vh - var(--nav-height));min-height:0;padding:0;overflow:hidden}
+.plog-wall-page .wall-heading{position:absolute;z-index:4;top:20px;left:4%;right:4%;max-width:none;margin:0;pointer-events:none}
+.plog-wall-page .wall-heading h1{padding:8px 14px;background:#ffffffdc;border-radius:8px;font-size:clamp(18px,2vw,27px)}
+.plog-wall-page .wall-heading .back{pointer-events:auto}
+.plog-wall-page .wall-scroll{height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.plog-wall-page .wall-scroll::-webkit-scrollbar{display:none}
+.plog-wall-page .photo-wall{width:128%;max-width:none;margin:0 0 0 -14%;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(18px,3vw,48px)}
+.plog-wall-page .wall-column:nth-child(6n+2){padding-top:70px}.plog-wall-page .wall-column:nth-child(6n+3){padding-top:18px}.plog-wall-page .wall-column:nth-child(6n+4){padding-top:100px}.plog-wall-page .wall-column:nth-child(6n+5){padding-top:35px}.plog-wall-page .wall-column:nth-child(6n){padding-top:85px}
+@media(max-width:700px){.plog-wall-page .photo-wall{width:160%;margin-left:-30%;grid-template-columns:repeat(6,minmax(0,1fr));gap:15px}.plog-wall-page .wall-heading{top:12px}.plog-wall-page .wall-heading h1{font-size:15px}.plog-wall-page .wall-heading .back{font-size:12px}}
+.plog-wall-page .wall-image{aspect-ratio:3/4;object-fit:contain;background:#ededed}
+.plog-wall-page .wall-scroll{overflow:auto;touch-action:pan-x pan-y;cursor:grab}
+.plog-wall-page .wall-scroll.is-dragging{cursor:grabbing;user-select:none}
+.plog-wall-page .photo-wall{--wall-gap:clamp(18px,3vw,48px);width:max-content;margin:0;grid-template-columns:repeat(18,calc((128vw - 5 * var(--wall-gap)) / 6));gap:var(--wall-gap)}
+@media(max-width:700px){.plog-wall-page .photo-wall{--wall-gap:15px;grid-template-columns:repeat(18,calc((160vw - 5 * var(--wall-gap)) / 6))}}
+.plog-wall-page .wall-slot{aspect-ratio:3/4}
+.wall-open{display:block;width:100%;padding:0;border:0;border-radius:7px;background:transparent;cursor:zoom-in;transition:transform .22s ease,box-shadow .22s ease}
+.wall-open:focus-visible{outline:3px solid #2687c9;outline-offset:4px}
+@media(hover:hover){.wall-photo:has(.wall-open:hover){z-index:3}.wall-open:hover{transform:scale(1.09);box-shadow:0 10px 28px #0005}}
+.photo-lightbox{max-width:none;max-height:none;width:100vw;height:100dvh;padding:42px;margin:0;border:0;background:#101014ef;overflow:hidden;place-items:center}
+.photo-lightbox[open]{display:grid}.photo-lightbox::backdrop{background:#000b}.photo-lightbox img{max-width:100%;max-height:100%;object-fit:contain}.lightbox-close{position:absolute;top:12px;right:18px;border:0;background:#fff;color:#111;width:42px;height:42px;border-radius:50%;font-size:30px;line-height:1;cursor:pointer}
+@media(max-width:700px){.photo-lightbox{padding:48px 12px 20px}}
+.photo-lightbox img{display:block;width:auto;height:auto;max-width:calc(100vw - 84px);max-height:calc(100dvh - 84px)}
+@media(max-width:700px){.photo-lightbox img{max-width:calc(100vw - 24px);max-height:calc(100dvh - 70px)}}
+/* 增加作品间留白，并按固定周期交错尺寸，保证循环接缝一致。 */
+.plog-wall-page .photo-wall{--wall-gap:clamp(38px,5vw,80px)}
+.plog-wall-page .wall-photo,.plog-wall-page .wall-photo:nth-child(3n+2),.plog-wall-page .wall-photo:nth-child(3n){margin-bottom:clamp(90px,10vw,150px)}
+.plog-wall-page .wall-photo:nth-child(3n+1){width:100%;margin-left:0}
+.plog-wall-page .wall-photo:nth-child(3n+2){width:69%;margin-left:25%}
+.plog-wall-page .wall-photo:nth-child(3n){width:84%;margin-left:6%}
+@media(max-width:700px){.plog-wall-page .photo-wall{--wall-gap:28px}.plog-wall-page .wall-photo,.plog-wall-page .wall-photo:nth-child(3n+2),.plog-wall-page .wall-photo:nth-child(3n){margin-bottom:72px}}

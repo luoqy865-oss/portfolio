@@ -1,0 +1,50 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>项目照片墙｜罗沁雨作品集</title><link rel="stylesheet" href="preview-projects.css?v=plog1"><link rel="stylesheet" href="preview-photo-wall.css?v=20261124i"></head><body class="wall-page">
+<nav class="topnav" aria-label="主导航"><a class="brand" href="preview-home.html?v=20261124i" aria-label="首页"><span class="brandicon">沁</span><b>罗沁雨</b></a><div class="navlinks"><a href="preview-home.html?v=20261124i"><i>⌂</i> 首页</a><a href="实习文件夹动效预览.html?v=20261124i"><i>▰</i> 实习经历</a><a href="项目经历预览.html?v=20261124i" aria-current="page"><i>▧</i> 项目经历</a></div><a class="contact-nav" href="mailto:18720999335@163.com">♥ 联系我</a></nav>
+<div class="wall-ruler" aria-hidden="true"></div><main class="wall-main"><div class="wall-heading"><h1 id="wall-title">项目照片墙</h1><a class="back" href="项目经历预览.html?v=20261124i">← 返回项目经历</a></div><div class="photo-wall" id="photo-wall" aria-label="作品图片展示区域"></div></main>
+<div class="camera-intro three-camera-intro" aria-hidden="true"></div>
+<script src="preview-project-data.js?v=20261124i"></script><script>
+if ('scrollRestoration' in history) history.scrollRestoration='manual';
+window.scrollTo(0,0);
+const number=Math.min(projectNames.length,Math.max(1,parseInt(new URLSearchParams(location.search).get('project'),10)||1));
+const name=projectNames[number-1];document.querySelector('#wall-title').textContent=name+' · 照片墙';document.title=name+'｜照片墙';document.querySelector('.back').href='项目经历预览.html?project='+number+'&v=20261124i';
+const wall=document.querySelector('#photo-wall');
+if(number===4||number===9||number===10)document.body.classList.add('plog-wall-page');
+const plogImages=[2,3,4,5,6,7,8,9,10,11,13,14,15,16,17,19,20,21,22,23];
+for(let col=0;col<((number===4||number===9||number===10)?18:4);col++){
+  const column=document.createElement('div');column.className='wall-column';
+  const items=(number===4||number===9||number===10)?Array.from({length:90},(_,row)=>plogImages[(row*6+col%6)%plogImages.length]):[1,2,3];
+  items.forEach((imageNumber,row)=>{
+    const figure=document.createElement('figure');figure.className='wall-photo';figure.style.setProperty('--turn',((col+row)%3-1)*0.7+'deg');
+    if(number===4||number===10){const img=document.createElement('img');img.className='wall-image';const photoNumber=number===4?imageNumber:((row*5+col%6)%6)+1;img.src=number===4?'preview-assets/plog/'+photoNumber+'.jpg':'preview-assets/nanchang/'+photoNumber+'.jpg';img.alt=number===4?'生活类Plog作品图片 '+photoNumber:'南昌晚报实习作品 '+photoNumber;img.loading='lazy';const button=document.createElement('button');button.type='button';button.className='wall-open';button.setAttribute('aria-label','打开'+img.alt);button.append(img);figure.append(button)}
+    else{const num=String(col*3+row+1).padStart(2,'0');figure.innerHTML='<div class="wall-slot">图片展示区域 '+num+'</div><figcaption>作品 '+num+' · 待填充</figcaption>'}
+    column.append(figure);
+  });wall.append(column);
+}
+if(number===4||number===9||number===10){
+  const scroller=document.createElement('div');scroller.className='wall-scroll';wall.before(scroller);scroller.append(wall);
+  const figures=wall.querySelectorAll('.wall-column:first-child .wall-photo');
+  const period=()=>figures[30].offsetTop-figures[0].offsetTop;
+  const columns=wall.querySelectorAll('.wall-column');
+  const horizontalPeriod=()=>columns[6].offsetLeft-columns[0].offsetLeft;
+  let initialized=false;
+  requestAnimationFrame(()=>{scroller.scrollTop=period();scroller.scrollLeft=horizontalPeriod()+window.innerWidth*.14;initialized=true});
+  scroller.addEventListener('scroll',()=>{
+    if(!initialized)return;
+    const cycle=period(),horizontal=horizontalPeriod();
+    if(cycle){if(scroller.scrollTop<cycle*.35){scroller.scrollTop+=cycle;if(drag)drag.top+=cycle}else if(scroller.scrollTop>cycle*1.65){scroller.scrollTop-=cycle;if(drag)drag.top-=cycle}}
+    if(horizontal){if(scroller.scrollLeft<horizontal*.5){scroller.scrollLeft+=horizontal;if(drag)drag.left+=horizontal}else if(scroller.scrollLeft>horizontal*1.5){scroller.scrollLeft-=horizontal;if(drag)drag.left-=horizontal}}
+  },{passive:true});
+  let drag=null;
+  scroller.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;drag={x:e.clientX,y:e.clientY,left:scroller.scrollLeft,top:scroller.scrollTop,moved:false}});
+  scroller.addEventListener('pointermove',e=>{if(!drag)return;if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>5){drag.moved=true;scroller.setPointerCapture(e.pointerId);scroller.classList.add('is-dragging')}if(drag.moved){scroller.scrollLeft=drag.left-(e.clientX-drag.x);scroller.scrollTop=drag.top-(e.clientY-drag.y)}});
+  let suppressClick=false;const endDrag=()=>{suppressClick=!!drag?.moved;drag=null;scroller.classList.remove('is-dragging')};
+  scroller.addEventListener('click',e=>{if(suppressClick){e.preventDefault();e.stopPropagation();suppressClick=false}},{capture:true});
+  scroller.addEventListener('pointerup',endDrag);scroller.addEventListener('pointercancel',endDrag);
+  scroller.addEventListener('dragstart',e=>e.preventDefault());
+}
+const dialog=document.createElement('dialog');dialog.className='photo-lightbox';dialog.setAttribute('aria-label','作品大图');dialog.innerHTML='<button type="button" class="lightbox-close" aria-label="关闭大图">×</button><img alt="">';document.body.append(dialog);
+wall.addEventListener('click',e=>{const button=e.target.closest('.wall-open');if(!button)return;const source=button.querySelector('img'),large=dialog.querySelector('img');large.src=source.src;large.alt=source.alt;dialog.showModal()});
+dialog.querySelector('.lightbox-close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+const intro=document.querySelector('.camera-intro');
+import('./preview-camera-intro.mjs').then(module=>module.startCameraIntro(intro)).catch(error=>{console.warn('相机动画暂不可用，直接展示照片墙。',error);intro.remove()});
+</script></body></html>

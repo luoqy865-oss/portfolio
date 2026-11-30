@@ -76,3 +76,17 @@
 .plog-wall-page .wall-photo:nth-child(3n+2){width:69%;margin-left:25%}
 .plog-wall-page .wall-photo:nth-child(3n){width:84%;margin-left:6%}
 @media(max-width:700px){.plog-wall-page .photo-wall{--wall-gap:28px}.plog-wall-page .wall-photo,.plog-wall-page .wall-photo:nth-child(3n+2),.plog-wall-page .wall-photo:nth-child(3n){margin-bottom:72px}}
+
+/* 江西广电沿用 Plog 的错落、可拖动照片墙，保留新闻画面原有横幅比例。 */
+.jiangxi-wall-page .wall-image{aspect-ratio:16/9;object-fit:cover}
+.photo-lightbox .lightbox-content{display:flex;flex-direction:column;align-items:center;max-width:100%;max-height:100%;min-height:0}
+.jiangxi-wall-page .photo-lightbox{background:rgba(24,25,30,.56);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.jiangxi-wall-page .photo-lightbox::backdrop{background:rgba(20,20,25,.25)}
+.jiangxi-wall-page .photo-lightbox img{max-height:calc(100dvh - 180px);border-radius:8px;box-shadow:0 16px 50px #0005}
+.lightbox-caption{color:white;text-align:center;font-size:clamp(16px,1.5vw,20px);line-height:1.5;max-width:min(90vw,1000px);margin:18px 0 0;text-shadow:0 1px 6px #0008}
+@media(max-width:700px){.jiangxi-wall-page .photo-lightbox img{max-height:calc(100dvh - 180px)}}
+@media(max-width:700px){.jiangxi-wall-page .photo-wall{grid-template-columns:repeat(18,calc((250vw - 5 * var(--wall-gap)) / 6))}}
+/* 保持原有错落比例，所有照片尺寸增加 20%。 */
+.jiangxi-wall-page .wall-photo:nth-child(3n+1){width:120%;margin-left:-10%}
+.jiangxi-wall-page .wall-photo:nth-child(3n+2){width:82.8%;margin-left:18.1%}
+.jiangxi-wall-page .wall-photo:nth-child(3n){width:100.8%;margin-left:-2.4%}

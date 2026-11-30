@@ -539,7 +539,7 @@ main:after{content:"";display:block;height:80px}.hero{display:grid;grid-template
 .sheet:nth-of-type(3) .note {
   width: 20%; transition: none; z-index: 2; bottom: auto; line-height: 1.55; font-weight: 500;
 }
-.sheet:nth-of-type(3) .note:first-child { left: 2%; }
+.sheet:nth-of-type(3) .note:first-child { left: 2%; bottom: auto; }
 .sheet:nth-of-type(3) .note:last-child { right: 2%; }
 .sheet:nth-of-type(3) .note:after { display: none; }
 .sheet:nth-of-type(3) .note.revealing { animation: showcase-note-pop .3s 1s both; }
@@ -920,6 +920,7 @@ main:after{content:"";display:block;height:80px}.hero{display:grid;grid-template
   .fixed-bookmark { translate: 0 4px; }
 }
 
+.newspaper-unfold-canvas{position:fixed;inset:0;width:100vw;height:100vh;z-index:8;pointer-events:none}
 </style><nav class="topnav" aria-label="主导航"><a class="brand" href="preview-home.html?v=20261124i" aria-label="首页"><span class="brandicon">沁</span><b>罗沁雨</b></a><div class="navlinks"><a data-nav="home" href="preview-home.html?v=20261124i"><i>⌂</i> 首页</a><a data-nav="work" href="#" aria-current="page"><i>▰</i> 实习经历</a><a href="项目经历预览.html?v=20261124i"><i>▧</i> 项目经历</a></div><a class="contact-nav" href="mailto:18720999335@163.com">♥ 联系我</a></nav><main><section class="hero"><div class="hero-intro"><h1>实习经历</h1><p class="hero-introduction">这里记录了我在内容运营与媒体采编中的探索与实践。<br>点击卡片，或向下滚动，了解每一段经历。</p></div><div class="deck"></div></section></main><script>
 const entries=[['众灿互动','南昌众灿互动科技股份有限公司','AI 内容运营实习生','#22bdeb','📱','用 LibTV 搭建图文生产工作流。'],['江西广播电视台','江西广播电视台','采编实习','#ee356e','🎥','代表报道《黑夜里的动车“美容师”》'],['南昌晚报社','南昌晚报社','采编实习','#ffcc39','📰','代表报道｜昌邑乡孩子的新年心愿']];
 const sheets=entries.map(([title,full,role,color,icon,caption],i)=>{const section=document.createElement('section');section.className='sheet';section.id=['zhongcan','jiangxi-tv','nanchang-evening-news'][i];section.style.setProperty('--i',i);section.style.setProperty('--c',color);const english=['NANCHANG ZHONGCAN INTERACTIVE TECHNOLOGY CO., LTD.','JIANGXI RADIO AND TELEVISION STATION','NANCHANG EVENING NEWS'][i];const loop='<i>'+english+'</i>　✦　'+english+'　✦　';section.style.setProperty('--time',(loop.length*1.1)+'s');section.innerHTML='<article class="folder"><div class="tab">0'+(i+1)+'　'+title+'</div><div class="band" aria-hidden="true"><div class="track"><span>'+loop+'</span><span>'+loop+'</span></div></div><div class="copy"><h2>'+title+'</h2><p>'+role+'</p></div><div class="art" aria-hidden="true">'+icon+'</div><div class="caption">'+caption+'</div></article>';const notes=[['户外账号','LLLune 户外内容运营','达人合作','OPPO 项目建联与报价沟通'],['报道主题','新春走基层','报道对象','夜间工作的动车“美容师”'],['报道地点','昌邑乡','报道主题','孩子们的新年心愿']][i];const tags=[['账号运营','AI 内容生产'],['媒体采编','基层报道'],['新闻写作','民生报道']][i];section.firstElementChild.insertAdjacentHTML('beforeend','<div class="pills">'+tags.map(t=>'<span>'+t+'</span>').join('')+'</div><div class="notes"><div class="note"><small>'+notes[0]+'</small>'+notes[1]+'</div><div class="note"><small>'+notes[2]+'</small>'+notes[3]+'</div></div>');document.querySelector('main').append(section);const btn=document.createElement('button');const icons=['<rect x="29" y="5" width="42" height="88" rx="7" fill="none" stroke="currentColor" stroke-width="6"/><path d="M40 12h20M45 85h10" stroke="currentColor" stroke-width="5"/>','<circle cx="36" cy="25" r="14"/><circle cx="66" cy="25" r="14"/><rect x="17" y="42" width="54" height="34" rx="6"/><path d="M70 49l19-11v39L70 66zM44 74h7l-15 23h-7zM49 74h6l14 23h-7z"/>','<path d="M10 21h78v59H10zM18 14h74v58" fill="none" stroke="currentColor" stroke-width="5"/><path d="M20 32h23v23H20zM49 33h29v5H49zM49 45h29v5H49zM20 63h58v5H20z"/>'];const bookmarkPairs=[[3],[2],[0,4]][i];section.firstElementChild.insertAdjacentHTML('beforeend','<div class="folder-sticker-group" aria-hidden="true">'+bookmarkPairs.map(n=>'<span class="bookmark-icon" data-icon="'+n+'"></span>').join('')+'</div>');if(i>0){const art=section.querySelector('.art');art.classList.add('has-main-image');const img=document.createElement('img');img.src=i===1?'preview-assets/video-player.png':'preview-assets/newspaper-browser-transparent.png';img.alt='';art.replaceChildren(img);}btn.innerHTML='<b>0'+(i+1)+'</b><strong>'+title+'</strong><svg aria-hidden="true" viewBox="0 0 100 100">'+icons[i]+'</svg>';btn.style.setProperty('--ticket',['#0086ff','#fa367d','#ffcc00'][i]);btn.style.setProperty('--c',color);btn.style.setProperty('--r',((i-1)*8)+'deg');btn.onclick=()=>scrollTo({top:scrollY+section.getBoundingClientRect().top-(document.querySelector('.topnav').offsetHeight+6+i*17),behavior:'smooth'});document.querySelector('.deck').append(btn);return section});
@@ -1057,38 +1058,29 @@ const tvProjects = [
   {
     name: '舞龙闹新春 民俗年味浓',
     image: 'preview-assets/tv-folklore.png',
-    alt: '新春民俗报道现场采访画面',
+    alt: '南昌城南村舞龙民俗报道现场采访',
     leftTitle: '报道主题',
-    leftText: '聚焦舞龙等新春民俗，呈现节日里的热闹氛围。',
-    rightTitle: '现场画面',
-    rightText: '通过现场采访画面，记录市民对新春活动的感受。'
+    leftText: '聚焦南昌青云谱区城南村的舞龙民俗与特色非遗技艺。',
+    rightTitle: '传承故事',
+    rightText: '关注舞龙民俗在年轻一代中的传承。'
   },
   {
-    name: '黑夜里的动车“美容师”',
+    name: '【新春走基层】黑夜里的动车“美容师”',
     image: 'preview-assets/tv-train.png',
-    alt: '动车清洁工作现场的报道画面',
+    alt: '动车清洁员作业现场的报道画面',
     leftTitle: '报道主题',
-    leftText: '走近动车清洁工作者，记录动车保洁工作。',
-    rightTitle: '现场画面',
-    rightText: '从洗车工具与作业现场切入，呈现劳动者的日常。'
+    leftText: '走近春节期间坚守岗位的动车清洁员。',
+    rightTitle: '基层劳动者',
+    rightText: '记录清洁员清洗列车的工作。'
   },
   {
-    name: '文化活动现场采访（暂定）',
+    name: '跨越千山万水 奔赴友谊之约',
     image: 'preview-assets/tv-culture.png',
-    alt: '身着演出服的受访者接受采访',
-    leftTitle: '报道场景',
-    leftText: '记录活动现场的人物采访与影像画面。',
-    rightTitle: '采访画面',
-    rightText: '以受访者的现场讲述呈现活动内容。'
-  },
-  {
-    name: '车站旅客出行采访（暂定）',
-    image: 'preview-assets/tv-station.png',
-    alt: '车站旅客接受采访的报道画面',
-    leftTitle: '报道场景',
-    leftText: '聚焦车站现场，记录旅客的出行情况。',
-    rightTitle: '采访画面',
-    rightText: '通过旅客的现场讲述呈现出行体验。'
+    alt: '采访参加活动的新疆克州小朋友',
+    leftTitle: '报道主题',
+    leftText: '江西与新疆克州的小朋友一起过年。',
+    rightTitle: '活动现场',
+    rightText: '记录春节活动和友谊足球赛，采访新疆小朋友。'
   }
 ];
 const tvSection = sheets[1];
@@ -1243,60 +1235,53 @@ function turnPaper(direction) {
   setTimeout(() => { flip.remove(); paperTurning = false; revealPaperNotes(); }, 670);
 }
 
-let unfoldingAnimation;
-let unfoldingTimers = [];
-let unfoldGhost;
-function clearUnfolding() {
-  unfoldingTimers.forEach(clearTimeout);
-  unfoldingTimers = [];
-  if (unfoldingAnimation) unfoldingAnimation.cancel();
-  unfoldingAnimation = null;
-  if (unfoldGhost) unfoldGhost.remove();
-  unfoldGhost = null;
+let newspaper3dAbort;
+let scrollLockState;
+function lockBackground() {
+  if (scrollLockState) return;
+  scrollLockState = { html: document.documentElement.style.overflow };
+  document.documentElement.style.overflow = 'hidden';
 }
+function unlockBackground() {
+  if (!scrollLockState) return;
+  document.documentElement.style.overflow = scrollLockState.html;
+  scrollLockState = null;
+}
+addEventListener('wheel', event => {
+  if (newspaperDialog.open && !zoomDialog.open) event.preventDefault();
+}, { passive: false, capture: true });
+addEventListener('touchmove', event => {
+  if (newspaperDialog.open && !zoomDialog.open) event.preventDefault();
+}, { passive: false, capture: true });
 function finishUnfolding() {
-  clearUnfolding();
   newspaperDialog.classList.remove('is-opening');
   revealPaperNotes();
 }
-newspaperButton.addEventListener('click', () => {
+newspaperButton.addEventListener('click', async () => {
+  if (newspaperDialog.open) return;
   paperSpreadIndex = 0;
   renderNewspaper();
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const start = newspaperCover.getBoundingClientRect();
   const folder = sheets[2].querySelector('.folder').getBoundingClientRect();
-  const centerX = folder.left + folder.width / 2;
-  const centerY = folder.top + folder.height / 2;
-  newspaperDialog.style.setProperty('--paper-center-x', centerX + 'px');
-  newspaperDialog.style.setProperty('--paper-center-y', centerY + 'px');
+  newspaperDialog.style.setProperty('--paper-center-x', (folder.left + folder.width / 2) + 'px');
+  newspaperDialog.style.setProperty('--paper-center-y', (folder.top + folder.height / 2) + 'px');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   newspaperDialog.classList.toggle('is-opening', !reducedMotion);
-  if (!reducedMotion) {
-    unfoldGhost = document.createElement('div');
-    unfoldGhost.className = 'unfold-ghost';
-    unfoldGhost.setAttribute('aria-hidden', 'true');
-    unfoldGhost.innerHTML = '<div class="unfold-front"></div><div class="unfold-bottom"></div><div class="unfold-right"></div>';
-    unfoldGhost.querySelector('.unfold-front').append(newspaperCover);
-    Object.assign(unfoldGhost.style, {
-      left: (centerX - start.width) + 'px', top: (centerY - start.height) + 'px',
-      width: (start.width * 2) + 'px', height: (start.height * 2) + 'px'
-    });
-    newspaperDialog.append(unfoldGhost);
-  } else {
-    newspaperCover.remove();
-  }
+  lockBackground();
   newspaperDialog.showModal();
-  if (reducedMotion) { revealPaperNotes(); return; }
+  if (reducedMotion) { finishUnfolding(); return; }
+  const controller = new AbortController();
+  newspaper3dAbort = controller;
   const spread = paperSpread.getBoundingClientRect();
-  unfoldingAnimation = unfoldGhost.animate([
-    {left: (centerX - start.width) + 'px', top: (centerY - start.height) + 'px', width: (start.width * 2) + 'px', height: (start.height * 2) + 'px'},
-    {left: (centerX - spread.width / 2) + 'px', top: (centerY - spread.height / 2) + 'px', width: spread.width + 'px', height: spread.height + 'px'}
-  ], {duration: 3000, easing: 'linear', fill: 'forwards'});
-  unfoldingTimers.push(setTimeout(() => {
-    newspaperDialog.classList.remove('is-opening');
-    unfoldGhost.style.transitionDuration = '.2s';
-    unfoldGhost.style.opacity = '0';
-  }, 2800));
-  unfoldingAnimation.onfinish = finishUnfolding;
+  try {
+    const { unfoldNewspaper } = await import('./newspaper-unfold-3d.mjs');
+    if (controller.signal.aborted) return;
+    await unfoldNewspaper({ dialog: newspaperDialog, startRect: start, spreadRect: spread,
+      signal: controller.signal, onReady: () => { newspaperCover.style.visibility = 'hidden'; } });
+  } catch (error) {
+    console.warn('三维报纸不可用，直接展示报纸作品。', error);
+  }
+  if (!controller.signal.aborted && newspaperDialog.open) finishUnfolding();
 });
 
 function isInsidePaperImage(event) {
@@ -1322,9 +1307,11 @@ zoomDialog.addEventListener('click', (event) => {
 });
 newspaperDialog.querySelector('.newspaper-close').addEventListener('click', () => newspaperDialog.close());
 newspaperDialog.addEventListener('close', () => {
-  clearUnfolding();
+  if (newspaper3dAbort) newspaper3dAbort.abort();
+  newspaper3dAbort = null;
   newspaperDialog.classList.remove('is-opening');
-  newspaperButton.append(newspaperCover);
+  newspaperCover.style.visibility = '';
+  unlockBackground();
 });
 zoomDialog.querySelector('.zoom-close').addEventListener('click', () => zoomDialog.close());
 function zoomPaper(index) {
@@ -1363,4 +1350,4 @@ if (initialSection) requestAnimationFrame(() => {
   window.scrollTo({ top: window.scrollY + initialSection.getBoundingClientRect().top - (document.querySelector('.topnav').offsetHeight + 6 + index * 17), behavior: 'instant' });
   draw();
 });
-</script></html>
+</script><script src="internship-folder-scroll.js?v=20261129"></script></html>

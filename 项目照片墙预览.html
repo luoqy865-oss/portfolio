@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>项目照片墙｜罗沁雨作品集</title><link rel="stylesheet" href="preview-projects.css?v=plog1"><link rel="stylesheet" href="preview-photo-wall.css?v=20261124i"></head><body class="wall-page">
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>项目照片墙｜罗沁雨作品集</title><link rel="stylesheet" href="preview-projects.css?v=plog1"><link rel="stylesheet" href="preview-photo-wall.css?v=jiangxi20261130b"></head><body class="wall-page">
 <nav class="topnav" aria-label="主导航"><a class="brand" href="preview-home.html?v=20261124i" aria-label="首页"><span class="brandicon">沁</span><b>罗沁雨</b></a><div class="navlinks"><a href="preview-home.html?v=20261124i"><i>⌂</i> 首页</a><a href="实习文件夹动效预览.html?v=20261124i"><i>▰</i> 实习经历</a><a href="项目经历预览.html?v=20261124i" aria-current="page"><i>▧</i> 项目经历</a></div><a class="contact-nav" href="mailto:18720999335@163.com">♥ 联系我</a></nav>
 <div class="wall-ruler" aria-hidden="true"></div><main class="wall-main"><div class="wall-heading"><h1 id="wall-title">项目照片墙</h1><a class="back" href="项目经历预览.html?v=20261124i">← 返回项目经历</a></div><div class="photo-wall" id="photo-wall" aria-label="作品图片展示区域"></div></main>
 <div class="camera-intro three-camera-intro" aria-hidden="true"></div>
@@ -9,13 +9,26 @@ const number=Math.min(projectNames.length,Math.max(1,parseInt(new URLSearchParam
 const name=projectNames[number-1];document.querySelector('#wall-title').textContent=name+' · 照片墙';document.title=name+'｜照片墙';document.querySelector('.back').href='项目经历预览.html?project='+number+'&v=20261124i';
 const wall=document.querySelector('#photo-wall');
 if(number===4||number===9||number===10)document.body.classList.add('plog-wall-page');
+if(number===9)document.body.classList.add('jiangxi-wall-page');
+const jiangxiTitles=[
+  '“春风”观察：线上线下齐发力 就业服务再“加码”',
+  '“就业红娘”牵线搭桥 打通就业服务“最后一公里”',
+  '2024年全省就业年龄段残疾人就业率达62.7%',
+  '0219夏文勇会见加拿大驻广州总领事贝加德',
+  '返乡置业成为楼市新亮点',
+  '寒潮来袭 南铁积极应对保障春运安全',
+  '跨越千山万水 奔赴友谊之约',
+  '探索实施房票安置政策 促进多方共赢',
+  '舞龙闹新春 民俗年味浓',
+  '最终【新春走基层】黑夜里的动车“美容师”'
+];
 const plogImages=[2,3,4,5,6,7,8,9,10,11,13,14,15,16,17,19,20,21,22,23];
 for(let col=0;col<((number===4||number===9||number===10)?18:4);col++){
   const column=document.createElement('div');column.className='wall-column';
   const items=(number===4||number===9||number===10)?Array.from({length:90},(_,row)=>plogImages[(row*6+col%6)%plogImages.length]):[1,2,3];
   items.forEach((imageNumber,row)=>{
     const figure=document.createElement('figure');figure.className='wall-photo';figure.style.setProperty('--turn',((col+row)%3-1)*0.7+'deg');
-    if(number===4||number===10){const img=document.createElement('img');img.className='wall-image';const photoNumber=number===4?imageNumber:((row*5+col%6)%6)+1;img.src=number===4?'preview-assets/plog/'+photoNumber+'.jpg':'preview-assets/nanchang/'+photoNumber+'.jpg';img.alt=number===4?'生活类Plog作品图片 '+photoNumber:'南昌晚报实习作品 '+photoNumber;img.loading='lazy';const button=document.createElement('button');button.type='button';button.className='wall-open';button.setAttribute('aria-label','打开'+img.alt);button.append(img);figure.append(button)}
+    if(number===4||number===9||number===10){const img=document.createElement('img');img.className='wall-image';const photoNumber=number===4?imageNumber:number===9?((row*6+col%6)%jiangxiTitles.length)+1:((row*5+col%6)%6)+1;img.src=number===4?'preview-assets/plog/'+photoNumber+'.jpg':number===9?'preview-assets/jiangxi/'+photoNumber+'.jpg':'preview-assets/nanchang/'+photoNumber+'.jpg';img.alt=number===4?'生活类Plog作品图片 '+photoNumber:number===9?jiangxiTitles[photoNumber-1]:'南昌晚报实习作品 '+photoNumber;img.loading='lazy';const button=document.createElement('button');button.type='button';button.className='wall-open';button.setAttribute('aria-label','打开'+img.alt);button.append(img);figure.append(button)}
     else{const num=String(col*3+row+1).padStart(2,'0');figure.innerHTML='<div class="wall-slot">图片展示区域 '+num+'</div><figcaption>作品 '+num+' · 待填充</figcaption>'}
     column.append(figure);
   });wall.append(column);
@@ -42,8 +55,9 @@ if(number===4||number===9||number===10){
   scroller.addEventListener('pointerup',endDrag);scroller.addEventListener('pointercancel',endDrag);
   scroller.addEventListener('dragstart',e=>e.preventDefault());
 }
-const dialog=document.createElement('dialog');dialog.className='photo-lightbox';dialog.setAttribute('aria-label','作品大图');dialog.innerHTML='<button type="button" class="lightbox-close" aria-label="关闭大图">×</button><img alt="">';document.body.append(dialog);
-wall.addEventListener('click',e=>{const button=e.target.closest('.wall-open');if(!button)return;const source=button.querySelector('img'),large=dialog.querySelector('img');large.src=source.src;large.alt=source.alt;dialog.showModal()});
+
+const dialog=document.createElement('dialog');dialog.className='photo-lightbox';dialog.setAttribute('aria-label','作品大图');dialog.innerHTML='<button type="button" class="lightbox-close" aria-label="关闭大图">×</button><div class="lightbox-content"><img alt=""><p class="lightbox-caption" hidden></p></div>';document.body.append(dialog);
+wall.addEventListener('click',e=>{const button=e.target.closest('.wall-open');if(!button)return;const source=button.querySelector('img'),large=dialog.querySelector('img');large.src=source.src;large.alt=source.alt;const caption=dialog.querySelector('.lightbox-caption');caption.hidden=number!==9;caption.textContent=number===9?source.alt:'';dialog.showModal()});
 dialog.querySelector('.lightbox-close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
 const intro=document.querySelector('.camera-intro');
 import('./preview-camera-intro.mjs').then(module=>module.startCameraIntro(intro)).catch(error=>{console.warn('相机动画暂不可用，直接展示照片墙。',error);intro.remove()});
